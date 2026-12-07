@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070A">
+<meta name="description" content="ZARVIN.MUSIC: discovery and playlists for Indian Gen Z. Trending desi sounds, mood playlists, and your own sound.">
+<title>ZARVIN.MUSIC — Your generation. Your sound.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070A; --panel:#0E0E13; --panel2:#15151C; --line:#22222B;
+  --ink:#F6F6F8; --dim:#9B9BA8; --dim2:#6E6E7C;
+  --acc:#D8FF3E; --acc2:#8B5CF6; --hot:#FF4D6D;
+  --r:16px; --nav:64px; --player:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--player) + var(--nav) + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font-family:inherit}
+img{display:block}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* ---------- layout ---------- */
+.app{display:flex;min-height:100vh}
+.side{display:none}
+main{flex:1;min-width:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);
+  background:rgba(7,7,10,.82);border-bottom:1px solid rgba(255,255,255,.04);
+}
+.top-in{display:flex;align-items:center;gap:12px;height:58px;max-width:1120px;margin:0 auto;padding:0 18px}
+.brand{display:flex;align-items:baseline;gap:2px;font-weight:700;letter-spacing:-.03em;font-size:15px}
+.brand b{font-weight:700}
+.brand span{color:var(--acc)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--dim)}
+.icon-btn:active{background:var(--panel2)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--hot));display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:8px;border-radius:24px;overflow:hidden;background:
+  radial-gradient(120% 90% at 12% 0%,rgba(139,92,246,.34),transparent 58%),
+  radial-gradient(110% 100% at 92% 12%,rgba(216,255,62,.16),transparent 55%),
+  linear-gradient(180deg,#12121A,#0A0A0F);
+  border:1px solid rgba(255,255,255,.06);padding:26px 20px 22px}
+.hero-kicker{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,9.5vw,58px);
+  line-height:.98;letter-spacing:-.02em;margin:10px 0 0}
+.hero p{color:var(--dim);margin:10px 0 18px;font-size:14px;max-width:34ch}
+.hero-cta{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:-.01em;transition:transform .15s ease,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--acc);color:#0A0A0F}
+.btn-s{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.1)}
+.hero-strip{display:flex;gap:8px;margin-top:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hero-strip::-webkit-scrollbar{display:none}
+.hero-art{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,255,255,.08)}
+
+/* ---------- sections ---------- */
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sec-h h2{font-size:17px;font-weight:650;letter-spacing:-.02em;margin:0}
+.sec-h .sub{color:var(--dim2);font-size:12px;margin-left:auto;white-space:nowrap}
+.sec-h a{color:var(--dim);font-size:12.5px;margin-left:auto}
+.sec-note{color:var(--dim2);font-size:11.5px;margin:-6px 0 12px;line-height:1.45}
+
+/* ---------- cards / rails ---------- */
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;width:144px;scroll-snap-align:start}
+.card .art{width:144px;height:144px;border-radius:14px;object-fit:cover;background:var(--panel2);
+  border:1px solid rgba(255,255,255,.06)}
+.card .t{font-size:12.8px;font-weight:600;margin-top:8px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .a{font-size:11.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{position:relative}
+.card .play-fab{position:absolute;right:8px;top:118px;width:32px;height:32px;border-radius:50%;
+  background:var(--acc);color:#0A0A0F;display:grid;place-items:center;opacity:0;transition:opacity .18s;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.card:hover .play-fab{opacity:1}
+.card .play-fab svg{width:14px;height:14px;fill:currentColor}
+
+/* ---------- rows ---------- */
+.rows{display:flex;flex-direction:column;gap:2px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 8px;border-radius:12px;transition:background .12s}
+.row:hover{background:rgba(255,255,255,.04)}
+.row.act{background:rgba(216,255,62,.07)}
+.row .n{width:18px;text-align:center;color:var(--dim2);font-size:12px;flex:0 0 auto}
+.row img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:var(--panel2)}
+.row .meta{min-width:0;flex:1}
+.row .t{font-size:13.6px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .a{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .d{color:var(--dim2);font-size:11.5px;flex:0 0 auto}
+.row .sig{font-size:10px;color:var(--acc);border:1px solid rgba(216,255,62,.3);border-radius:6px;padding:1px 5px;flex:0 0 auto}
+.row .grab{color:var(--dim2);cursor:grab;padding:0 2px;flex:0 0 auto}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;background:var(--panel2);
+  border:1px solid var(--line);font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.chip.on{background:var(--acc);color:#0A0A0F;border-color:var(--acc);font-weight:650}
+
+/* ---------- playlist grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pl-card{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .15s}
+.pl-card:active{transform:scale(.985)}
+.pl-cover{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.pl-cover .gl{position:absolute;inset:0;opacity:.9}
+.pl-cover span{position:relative;font-family:"Instrument Serif",serif;font-size:15px;color:rgba(255,255,255,.92);
+  padding:0 12px;text-align:center;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pl-body{padding:10px 11px 12px}
+.pl-body .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-body .c{font-size:11.5px;color:var(--dim2);margin-top:2px}
+
+/* ---------- buttons small ---------- */
+.mini{height:32px;padding:0 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+  font-size:12px;font-weight:550;display:inline-flex;align-items:center;gap:6px}
+.mini:active{background:#1d1d26}
+.mini.danger{color:var(--hot);border-color:rgba(255,77,109,.3)}
+
+/* ---------- player ---------- */
+.player{
+  position:fixed;left:0;right:0;bottom:var(--nav);z-index:60;
+  background:rgba(12,12,17,.94);backdrop-filter:blur(24px) saturate(160%);
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.player-in{display:flex;align-items:center;gap:11px;padding:9px 14px;max-width:1120px;margin:0 auto}
+.p-art{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--panel2);flex:0 0 auto}
+.p-meta{min-width:0;flex:1}
+.p-t{font-size:12.8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-a{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-ctrl{display:flex;align-items:center;gap:4px}
+.p-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.p-btn svg{width:17px;height:17px;fill:currentColor}
+.p-btn.sm svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p-play{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#07070A;display:grid;place-items:center}
+.p-play svg{width:16px;height:16px;fill:currentColor}
+.p-bar{position:absolute;left:0;right:0;top:-1px;height:2px;background:rgba(255,255,255,.08)}
+.p-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
+.p-seek{position:absolute;left:0;right:0;top:-9px;height:20px;width:100%;opacity:0;cursor:pointer}
+.player:hover .p-seek{opacity:1}
+
+/* ---------- bottom nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(var(--nav) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(8,8,11,.96);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-around
+}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--dim2);font-size:9.5px;
+  font-weight:550;letter-spacing:.02em;width:56px;padding-top:2px}
+.nav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on{color:var(--ink)}
+.nav a.on svg{stroke:var(--acc)}
+
+/* ---------- sheets / modal ---------- */
+.sheet{position:fixed;inset:0;z-index:90;display:none}
+.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line);padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+@media(min-width:760px){.sheet .pn{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);
+  width:440px;border-radius:20px;border:1px solid var(--line)}}
+.sheet h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+.sheet p.hint{color:var(--dim);font-size:12.5px;margin:0 0 14px;line-height:1.45}
+.field{width:100%;height:44px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--ink);padding:0 13px;font-size:14px;margin-bottom:10px}
+.field:focus{outline:none;border-color:var(--acc)}
+.sheet .row2{display:flex;gap:8px;margin-top:6px}
+.sheet .row2 .btn{flex:1;justify-content:center}
+.grads{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.grad{width:44px;height:44px;border-radius:11px;border:2px solid transparent}
+.grad.on{border-color:var(--ink)}
+
+/* ---------- empty ---------- */
+.empty{text-align:center;padding:34px 18px;color:var(--dim);border:1px dashed var(--line);border-radius:16px}
+.empty b{display:block;color:var(--ink);margin-bottom:4px;font-size:14px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--player) + var(--nav) + 16px);
+  background:#F6F6F8;color:#0A0A0F;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;
+  z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+/* ---------- playlist header ---------- */
+.pl-head{display:flex;gap:16px;align-items:flex-end;margin-top:14px}
+.pl-head .cov{width:112px;height:112px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;position:relative}
+.pl-head h1{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.05;margin:0 0 4px;letter-spacing:-.01em}
+.pl-head .m{color:var(--dim);font-size:12px}
+.pl-tools{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+
+/* ---------- misc ---------- */
+.tag{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2);
+  border:1px solid var(--line);border-radius:5px;padding:2px 6px;margin-right:6px}
+.disclaimer{color:var(--dim2);font-size:11.5px;line-height:1.5;margin-top:10px}
+.hr{height:1px;background:var(--line);margin:26px 0}
+.stat{display:flex;gap:18px;margin:14px 0}
+.stat div{font-size:11px;color:var(--dim2)}
+.stat b{display:block;font-size:17px;color:var(--ink);font-weight:650;letter-spacing:-.02em}
+
+/* desktop */
+@media(min-width:900px){
+  body{padding-bottom:calc(var(--player) + 18px)}
+  .nav{display:none}
+  .player{bottom:0}
+  .side{display:flex;flex-direction:column;width:224px;flex:0 0 auto;border-right:1px solid var(--line);
+    padding:20px 12px;position:sticky;top:0;height:100vh;background:#08080B}
+  .side .brand{font-size:16px;margin:0 10px 22px}
+  .side a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;color:var(--dim);font-size:13.5px;font-weight:500}
+  .side a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .side a.on{background:var(--panel2);color:var(--ink)}
+  .side a:hover{color:var(--ink)}
+  .top{display:none}
+  .hero{padding:36px 34px 30px}
+  .card,.card .art{width:170px}
+  .card .art{height:170px}
+  .card .play-fab{top:144px}
+  .wrap{padding:0 34px}
+  .row .n{width:22px}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07070A">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main>
+    <div class="top"><div class="top-in">
+      <div class="brand serif" style="font-size:17px"><b>ZARVIN</b><span>.MUSIC</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Search" onclick="go('search')">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="avatar" aria-label="Profile" onclick="go('profile')">Z</button>
+      </div>
+    </div></div>
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+
+<div class="player" id="playerBar" style="display:none">
+  <div class="p-bar"><i id="pProgress"></i></div>
+  <input class="p-seek" id="pSeek" type="range" min="0" max="100" value="0" aria-label="Seek">
+  <div class="player-in">
+    <img class="p-art" id="pArt" alt="">
+    <div class="p-meta" onclick="go('now')">
+      <div class="p-t" id="pTitle">—</div>
+      <div class="p-a" id="pArtist"></div>
+    </div>
+    <div class="p-ctrl">
+      <button class="p-btn sm" id="pShuffle" aria-label="Shuffle" onclick="toggleShuffle()">
+        <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+      </button>
+      <button class="p-btn" aria-label="Previous" onclick="prev()"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg></button>
+      <button class="p-play" id="pPlay" aria-label="Play" onclick="togglePlay()"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button class="p-btn" aria-label="Next" onclick="next()"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+      <button class="p-btn sm" id="pRepeat" aria-label="Repeat" onclick="cycleRepeat()">
+        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" id="nav"></nav>
+<div class="sheet" id="sheet"><div class="bd" onclick="closeSheet()"></div><div class="pn" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<div id="yt" style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px"></div>
+
+<script>window.ZARVIN_CATALOG=[{"id":"TmRgK-pXH9c","t":"Humnava Mere Song","a":"Jubin Nautiyal","ch":"T-Series","cat":"Heartbreak","cats":["Heartbreak"],"lang":"Hindi","moods":["sad"],"dur":407,"views":1359807249,"age":999,"sig":57,"src":"youtube","lic":"embed"},{"id":"sUf2PtEZris","t":"Shaky Sanju Rathod Ft. Isha Malviya","a":"Sanju Rathod SR","ch":"Sanju Rathod SR","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":215,"views":864615879,"age":999,"sig":52,"src":"youtube","lic":"embed"},{"id":"zaCbuB3w0kg","t":"EMIWAY - FIRSE MACHAYENGE","a":"Emiway Bantai","ch":"Emiway Bantai","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":243,"views":652577972,"age":999,"sig":50,"src":"youtube","lic":"embed"},{"id":"orYf6VDtj_k","t":"Raataan Lambiyan - Lyric Video","a":"Shershaah","ch":"Sony Music India","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":234,"views":826861127,"age":999,"sig":50,"src":"youtube","lic":"embed"},{"id":"B-2BCSxnyHA","t":"Deewane Navaan Sandhu Ft Bir","a":"Navaan Sandhu","ch":"Navaan Sandhu","cat":"Punjabi Viral","cats":["Punjabi Viral","Party"],"lang":"Punjabi","moods":["party","romantic"],"dur":207,"views":191459144,"age":999,"sig":49,"src":"youtube","lic":"embed"},{"id":"b68HETiNO98","t":"@SaiAbhyankkar - Pavazha Malli","a":"Kayadu","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":309,"views":408088777,"age":999,"sig":49,"src":"youtube","lic":"embed"},{"id":"RemShT6JAHw","t":"Tum Hi Aana Full Video","a":"Marjaavaan","ch":"T-Series","cat":"Heartbreak","cats":["Heartbreak"],"lang":"Hindi","moods":["sad"],"dur":235,"views":520947588,"age":999,"sig":49,"src":"youtube","lic":"embed"},{"id":"cQM55aOrZCg","t":"#Video - #Pawan Singh - राजाजी के दिलवा","a":"#Shivani Singh","ch":"DRS Music","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":191,"views":509148988,"age":999,"sig":46,"src":"youtube","lic":"embed"},{"id":"qpIdoaaPa6U","t":"Jeene Laga Hoon Lyrical - Ramaiya Vastavaiya","a":"Girish Kumar, Shruti Haasan","ch":"Tips Official","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":202,"views":1014136874,"age":999,"sig":46,"src":"youtube","lic":"embed"},{"id":"G8PU1HjZZj4","t":"LEHNGA : DILJIT DOSANJH","a":"NEERU BAJWA","ch":"Speed Records","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":168,"views":441593091,"age":999,"sig":46,"src":"youtube","lic":"embed"},{"id":"WWIfHemqSEA","t":"Arijit Singh - Tujhko (from Cocktail 2) Rashmika Mandanna, Shahid Kapoor & Kriti","a":"iPop Superhits","ch":"iPop Superhits","cat":"Bollywood","cats":["Bollywood","Romantic"],"lang":"Hindi","moods":["romantic"],"dur":337,"views":28068960,"age":999,"sig":45,"src":"youtube","lic":"embed"},{"id":"-YlmnPh-6rE","t":"For A Reason Karan Aujla","a":"Tania","ch":"Rehaan Records","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":189,"views":410826502,"age":999,"sig":45,"src":"youtube","lic":"embed"},{"id":"v5jVX0QYwQo","t":"Shararat - 8K Video","a":"Dhurandhar","ch":"Saregama Music","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":227,"views":184458615,"age":999,"sig":45,"src":"youtube","lic":"embed"},{"id":"JqFzhcWo3EU","t":"Yeshanagula","a":"The Paradise","ch":"Saregama Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":192,"views":250557328,"age":999,"sig":45,"src":"youtube","lic":"embed"},{"id":"X8X-XyK4CYE","t":"#video","a":"Mahi Movies Presents","ch":"Mahi Movies Presents ","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":181,"views":224447549,"age":999,"sig":44,"src":"youtube","lic":"embed"},{"id":"GX9x62kFsVU","t":"Gehra Hua","a":"Dhurandhar","ch":"Saregama Music","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":231,"views":407697476,"age":999,"sig":44,"src":"youtube","lic":"embed"},{"id":"N4wK3NtVRT0","t":"Pardesiya - Param Sundari","a":"Sidharth M, Janhvi K","ch":"Universal Music India","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":178,"views":154710853,"age":999,"sig":43,"src":"youtube","lic":"embed"},{"id":"4Bsc2uI_LsM","t":"Oorum Blood","a":"Dude","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":269,"views":285985659,"age":999,"sig":43,"src":"youtube","lic":"embed"},{"id":"QHdajZktFEU","t":"Bangles Sanju Rathod Ft. Isha Malviya","a":"Sanju Rathod SR","ch":"Sanju Rathod SR","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":244,"views":204447000,"age":999,"sig":43,"src":"youtube","lic":"embed"},{"id":"vRjaGgDsWSo","t":"Casa Tupka Anthemo","a":"Yo Yo Honey Singh","ch":"Yo Yo Honey Singh","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":186,"views":291610511,"age":999,"sig":42,"src":"youtube","lic":"embed"},{"id":"ZeaqjybbzzM","t":"WARNING","a":"Gem Tunes Haryanvi","ch":"Gem Tunes Haryanvi","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":177,"views":239814758,"age":999,"sig":42,"src":"youtube","lic":"embed"},{"id":"j1PFv7qIPXo","t":"#Video","a":"Aadishakti Films","ch":"Aadishakti Films","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":185,"views":465475602,"age":999,"sig":42,"src":"youtube","lic":"embed"},{"id":"8rN_23QpPlU","t":"Instagram Reels Viral Songs 2026 - Songs You Forgot the Name of (Insta Reels & Shorts)","a":"Music Styles and Songray","ch":"Music Styles and Songray","cat":"Reels Hits","cats":["Reels Hits","Hindi Viral"],"lang":"Hindi","moods":["party"],"dur":591,"views":25985,"age":999,"sig":41,"src":"youtube","lic":"embed"},{"id":"cL0KKSPjZf8","t":"Boom Shaka","a":"KRSNA","ch":"KRSNA","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":219,"views":178576676,"age":999,"sig":41,"src":"youtube","lic":"embed"},{"id":"rCoPr8UwRMc","t":"Waalian : Harnoor Gifty","a":"Jatt Life Studios","ch":"Jatt Life Studios","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":223,"views":577749555,"age":999,"sig":41,"src":"youtube","lic":"embed"},{"id":"hmjlQ4vPt4c","t":"J STAR","a":"J STAR Productions","ch":"J STAR Productions","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":210,"views":422928056,"age":999,"sig":41,"src":"youtube","lic":"embed"},{"id":"XcJVcyZ2vwE","t":"Hopeless Amanraj Gill","a":"Nav Haryanvi","ch":"Nav Haryanvi","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":196,"views":152614766,"age":999,"sig":40,"src":"youtube","lic":"embed"},{"id":"ZvXN0TcZLfQ","t":"Fortuner Gulshan Music,Jaat Nia,Ruchika Jangid","a":"New Haryanvi Songs Haryanavi 2026","ch":"VATS RECORDS","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":173,"views":465038665,"age":999,"sig":39,"src":"youtube","lic":"embed"},{"id":"TRa9IMvccjg","t":"DILBAR Full Song","a":"Satyameva Jayate","ch":"T-Series","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":177,"views":728786238,"age":999,"sig":39,"src":"youtube","lic":"embed"},{"id":"SOyR9RAO0w0","t":"Instagram Reels Viral Hindi Songs 2026 (Part-3) - Trending Viral Songs India 2026","a":"ADV Creations","ch":"ADV Creations","cat":"Reels Hits","cats":["Reels Hits","Hindi Viral"],"lang":"Hindi","moods":["party"],"dur":341,"views":162198,"age":999,"sig":38,"src":"youtube","lic":"embed"},{"id":"MDrsQMTbOuw","t":"Ji Laage Se Babya Mai Aman Jaji","a":"Aman Jaji","ch":"Aman Jaji","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":206,"views":132984969,"age":999,"sig":38,"src":"youtube","lic":"embed"},{"id":"WpBn9w-Js_c","t":"Sundari Sanju Rathod Ft. Yashika Jatav","a":"Sanju Rathod SR","ch":"Sanju Rathod SR","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":198,"views":275636050,"age":999,"sig":38,"src":"youtube","lic":"embed"},{"id":"RazuWp5kSHk","t":"कभी जो बादल बरसे गाना वीडियो जैकपॉट","a":"अरिजीत सिंह","ch":"T-Series","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":143,"views":302821245,"age":999,"sig":37,"src":"youtube","lic":"embed"},{"id":"TZnAkDTUE0Y","t":"Sarpanch Masoom Sharma","a":"Masoom Sharma","ch":"Masoom Sharma","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":237,"views":72060793,"age":999,"sig":37,"src":"youtube","lic":"embed"},{"id":"Aze7zTyIRtk","t":"Aura 10/10 - Music Video","a":"Meesaya Murukku 2","ch":"Saregama Tamil","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":141,"views":214657210,"age":999,"sig":37,"src":"youtube","lic":"embed"},{"id":"1seR_ckLXz4","t":"Golden Sparrow","a":"Wunderbar Films","ch":"Wunderbar Films","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":258,"views":329787814,"age":999,"sig":37,"src":"youtube","lic":"embed"},{"id":"wODprPLcgvo","t":"Jhumka Patola","a":"Himesh Reshammiya Melodies","ch":"Himesh Reshammiya Melodies","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":218,"views":151978727,"age":999,"sig":36,"src":"youtube","lic":"embed"},{"id":"fgLhVyrg5d8","t":"#Video","a":"Aadishakti Films","ch":"Aadishakti Films","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":184,"views":399932515,"age":999,"sig":36,"src":"youtube","lic":"embed"},{"id":"eHyl9KG9RWA","t":"3:59 AM","a":"DIVINE","ch":"DIVINE","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":287,"views":377908633,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"1OAjeECW90E","t":"Dhanda Nyoliwala - Russian Bandana","a":"VYRL Haryanvi","ch":"VYRL Haryanvi","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":203,"views":497596828,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"1eBfTNOWv8k","t":"First Love Garry Sandhu Ft Manpreet Toor","a":"Punjabi Song 2025","ch":"Fresh Media Records","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":167,"views":87190337,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"tYKrORILFOg","t":"Naam Chale Vikram Sarkar","a":"New Haryanvi Songs Haryanavi 2025","ch":"All Good Music","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":164,"views":236316103,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"rNpaYXAO2K4","t":"#Namrita Malla🌡️थर्मामीटर Tharmamiter","a":"T-Series Hamaar Bhojpuri","ch":"T-Series Hamaar Bhojpuri","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":200,"views":80846916,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"JUhcNNwha7w","t":"#Video","a":"Aaradhya Films","ch":"Aaradhya Films","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":200,"views":138599089,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"jWOsgaebblE","t":"Nyauli Banaima","a":"OSR Digital","ch":"OSR Digital","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill","romantic"],"dur":282,"views":65048458,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"A0GOxBvHNNg","t":"Man Magan – Deepak Bajracharya","a":"Deepak Bajracharya and D Production","ch":"Deepak Bajracharya and D Production","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":294,"views":52542154,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"HAcLoqZO-Z0","t":"Bardali ft. Indrakala Rai","a":"Sushant KC","ch":"Sushant KC","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":213,"views":161912584,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"jR3rWCBeO6M","t":"@SaiAbhyankkar - Radhimaa","a":"Bhagyashri Borse","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":348,"views":139571919,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"iAtoZar5W58","t":"Aaya Sher","a":"Saregama Telugu","ch":"Saregama Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":297,"views":294766058,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"QPSAjqjylTc","t":"RAID 2: NASHA","a":"Tamannaah B, Ajay D, Riteish D","ch":"T-Series","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":176,"views":201115313,"age":999,"sig":35,"src":"youtube","lic":"embed"},{"id":"Tw5QQsSflYc","t":"God's Favorite Jordan Sandhu ft. Sultaan","a":"Jordan Sandhu","ch":"Jordan Sandhu","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":182,"views":53502971,"age":999,"sig":34,"src":"youtube","lic":"embed"},{"id":"vnHTrxV7TMc","t":"Kasari / कसरी","a":"Yabesh Thapa","ch":"Yabesh Thapa","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":252,"views":92695710,"age":999,"sig":34,"src":"youtube","lic":"embed"},{"id":"p7wDS1VV3n4","t":"RUKUM MAIKOT - New Nepali Movie khusma Song 2024","a":"Kendra Motion Pictures","ch":"Kendra Motion Pictures","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":316,"views":202738742,"age":999,"sig":34,"src":"youtube","lic":"embed"},{"id":"G8nlhcmDXNE","t":"Woh - Khatth ft. Sthiti","a":"Khatth","ch":"Khatth","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":232,"views":6654985,"age":999,"sig":34,"src":"youtube","lic":"embed"},{"id":"_kUrW9SEaJc","t":"Sage","a":"RITVIZ","ch":"RITVIZ","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":245,"views":102347995,"age":999,"sig":34,"src":"youtube","lic":"embed"},{"id":"AsdEIaw9Wks","t":"Mithe Tere Bol Pari Masoom Sharma","a":"Folk Station Haryanvi","ch":"Folk Station Haryanvi ","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":164,"views":199511054,"age":999,"sig":33,"src":"youtube","lic":"embed"},{"id":"Qwm6BSGrOq0","t":"Abdul Hannan & Rovalio - Iraaday","a":"Abdul Hannan","ch":"Abdul Hannan","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":134,"views":139265475,"age":999,"sig":33,"src":"youtube","lic":"embed"},{"id":"YeFkmNoCztM","t":"मोर करेजा हो","a":"Pawan Singh","ch":"Pawan Singh Official","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":161,"views":52771292,"age":999,"sig":32,"src":"youtube","lic":"embed"},{"id":"lsqbpw67hSs","t":"MA MARE PANI","a":"Swar","ch":"Swar","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":325,"views":39358885,"age":999,"sig":32,"src":"youtube","lic":"embed"},{"id":"I7ZyCCZub9g","t":"DUSMAN HEREKO HERAI","a":"Durgesh Thapa","ch":"Durgesh Thapa","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":301,"views":195019834,"age":999,"sig":32,"src":"youtube","lic":"embed"},{"id":"YWmKdKig_Pc","t":"Kabhi Jo Badal Barse [Slowed+Reverb] - Arijit Singh","a":"Manan mp3","ch":"Manan mp3","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":279,"views":82379161,"age":999,"sig":32,"src":"youtube","lic":"embed"},{"id":"UV7DA6-hLIo","t":"Nakhrewali (नखरेवाली)","a":"Prashant Nakti","ch":"Prashant Nakti Official","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":302,"views":182193576,"age":999,"sig":32,"src":"youtube","lic":"embed"},{"id":"mvCWGL_r-Zg","t":"Gone Girl (लड़की ख़राब)","a":"Badshah","ch":"Badshah","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":195,"views":180256172,"age":999,"sig":31,"src":"youtube","lic":"embed"},{"id":"NCbucQti7Dg","t":"YOURS - MANI LONGIA","a":"SYNC","ch":"Mani Longia Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":158,"views":15606257,"age":999,"sig":31,"src":"youtube","lic":"embed"},{"id":"X-FHSF8CbXA","t":"Mero Man Choryou Sutukkai - BATULO JUN","a":"Budha Subba Digital","ch":"Budha Subba Digital","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill","romantic"],"dur":261,"views":10705543,"age":999,"sig":31,"src":"youtube","lic":"embed"},{"id":"6zDfwVSvyEk","t":"Hellallallo Video","a":"T-Series Telugu","ch":"T-Series Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":237,"views":136236251,"age":999,"sig":31,"src":"youtube","lic":"embed"},{"id":"sUuLY8-LjKM","t":"Vibe Undi","a":"Tips Telugu","ch":"Tips Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":214,"views":197522298,"age":999,"sig":31,"src":"youtube","lic":"embed"},{"id":"8SYPKQMW_2Q","t":"Lyrical","a":"Tum Ho Toh Song","ch":"YRF","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":317,"views":264657005,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"sLueqNhgB3E","t":"Still In Love","a":"Jassa Dhillon","ch":"Jassa Dhillon","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":145,"views":21062618,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"spsGFAdr194","t":"Swami Pardesh- Suraj Tratak","a":"Suraj Tratak","ch":"Suraj Tratak","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":176,"views":30101216,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"EApB0e646Nk","t":"DOKO BUNNE","a":"Kendra Motion Pictures","ch":"Kendra Motion Pictures","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["romantic"],"dur":244,"views":49516700,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"BbcLJv1Rnoc","t":"[New Hindi Song] Taba Chake - Khud Ko Miloon","a":"Taba Chake","ch":"Taba Chake","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":240,"views":2939263,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"DlZavKYK_P8","t":"Putaapu Gang Song - Jailer 2","a":"Sun TV","ch":"Sun TV","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":162,"views":49112705,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"K3nRKezdDIM","t":"Monica -Telugu Video Song","a":"Sun Gemini","ch":"Sun Gemini","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":186,"views":100172439,"age":999,"sig":30,"src":"youtube","lic":"embed"},{"id":"eqN9sLmRZpQ","t":"Manifest Gur Sidhu Ft. Elwa Saleh","a":"Kaptaan","ch":"Brown Town Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":185,"views":7862744,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"vm92MBLZH4U","t":"Breezy Gur Sidhu","a":"Kaptaan","ch":"Brown Town Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":159,"views":22986174,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"1EmHOPfWlmQ","t":"Lehanga","a":"Sharry Maan","ch":"Speed Records","cat":"Punjabi Viral","cats":["Punjabi Viral","Party"],"lang":"Punjabi","moods":["party"],"dur":175,"views":9076,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"TCnawKeicnk","t":"#Khesari Lal Yadav","a":"PBR MUSIC","ch":"PBR MUSIC","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":222,"views":165275386,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"85s0Q5_zuqQ","t":"Ishq De Fanniyar [Slowed+Reverb+Lofi] Song","a":"SK LOFI 𝅘𝅥𝅯","ch":"SK LOFI 𝅘𝅥𝅯","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":206,"views":16570337,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"_Ma6023klqk","t":"Hum tumko nigahon mein [ Slowed + Reverb ] Abbas Arzoo","a":"Abbas Arzoo","ch":"Abbas Arzoo ","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":409,"views":178758744,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"U1JLtpJTe84","t":"Vazhithunaiye","a":"Think Music India","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":224,"views":116173991,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"UTYnBUaGTcU","t":"Gidha - R Nait","a":"R Nait","ch":"R Nait","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":183,"views":68985331,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"6kBkiENmCag","t":"KOKA GAANI Ranjit Bawa","a":"Brand B","ch":"Brand B","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":162,"views":119737645,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"-6dleqTJs0o","t":"Minna Minna","a":"Fresh Media Records","ch":"Fresh Media Records","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":133,"views":155873999,"age":999,"sig":29,"src":"youtube","lic":"embed"},{"id":"ZWR9U4T8No4","t":"Dream Girl Jordan Sandhu","a":"Jordan Sandhu","ch":"Jordan Sandhu","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":199,"views":7037189,"age":999,"sig":28,"src":"youtube","lic":"embed"},{"id":"S115R8T0zRE","t":"Mera A Ve Tu","a":"Prabh Gill Music","ch":"Prabh Gill Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":211,"views":36343066,"age":999,"sig":28,"src":"youtube","lic":"embed"},{"id":"aWqxQSSR_uo","t":"Mann mera (Original Version)","a":"Kartik Lofi Mp3","ch":"Kartik Lofi Mp3","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":301,"views":75866777,"age":999,"sig":28,"src":"youtube","lic":"embed"},{"id":"qA_doR1lYe8","t":"2 Peg Gulab Sidhu","a":"Kulshan Sandhu","ch":"Saregama Punjabi","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":139,"views":12648951,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"RA6R22nedK0","t":"Brownie Cheema Y","a":"Gur Sidhu","ch":"Brown Town Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":163,"views":19406767,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"Pd1yGW_g2T8","t":"Ashke Karan Aujla","a":"Karan Aujla","ch":"Karan Aujla","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":218,"views":88696118,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"vPn-RPIqe4w","t":"Burst Mode","a":"Bintu Pabra","ch":"SARWANG MUSIC","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":190,"views":32453535,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"IARc_LBgQZE","t":"Paththavaikkum","a":"T-Series Tamil","ch":"T-Series Tamil","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":224,"views":43786337,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"enjkcCdAlXc","t":"Aavan Jaavan Song","a":"WAR 2","ch":"YRF","cat":"Romantic","cats":["Romantic"],"lang":"Hindi","moods":["romantic"],"dur":240,"views":174634942,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"xEaDL6az8Xs","t":"Giddha Anthem Himmat sandhu Ft Navi Brar","a":"Himmat Sandhu","ch":"Himmat Sandhu","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":211,"views":34851881,"age":999,"sig":27,"src":"youtube","lic":"embed"},{"id":"1ZL5TreJAHk","t":"YA BABA - NORA FATEHI","a":"SANJOY","ch":"T-Series","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":218,"views":19394754,"age":999,"sig":26,"src":"youtube","lic":"embed"},{"id":"TuCTTCu0Rvg","t":"Together - Nirvair Pannu Deol Harman","a":"Juke Dock","ch":"Juke Dock","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":161,"views":53510513,"age":999,"sig":26,"src":"youtube","lic":"embed"},{"id":"UsxERu1Vv08","t":"Agar Tum Saath ho (Slowed+Reverb) - ARIJIT SINGH","a":"Aesthetic Lofi Vibes","ch":"Aesthetic Lofi Vibes","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":382,"views":23093823,"age":999,"sig":26,"src":"youtube","lic":"embed"},{"id":"wqQJme0zMWA","t":"Instagram Reels Viral/Trending Songs India 2026 (Part 5) - Songs That Are Stuck In Our Heads!","a":"Bollysongs_status_","ch":"Bollysongs_status_","cat":"Reels Hits","cats":["Reels Hits","Hindi Viral"],"lang":"Hindi","moods":["party"],"dur":307,"views":50053,"age":999,"sig":26,"src":"youtube","lic":"embed"},{"id":"f0fw9oAKry8","t":"DILRUBA DILNASHEEN New Instagram Trending Song 2027 - JB music Studio","a":"JB Music Studio","ch":"JB Music Studio","cat":"Reels Hits","cats":["Reels Hits","Hindi Viral"],"lang":"Hindi","moods":["party"],"dur":170,"views":1996053,"age":999,"sig":26,"src":"youtube","lic":"embed"},{"id":"z3q9D39rP6k","t":"Beech Raah Mein Chhod Dete Hai – Aarzoo Khaan","a":"Aarzoo Khaan","ch":"Aarzoo Khaan","cat":"Heartbreak","cats":["Heartbreak"],"lang":"Hindi","moods":["sad"],"dur":336,"views":760607,"age":999,"sig":25,"src":"youtube","lic":"embed"},{"id":"8D3Eu4B9J-I","t":"Jhoot","a":"Harmeeet","ch":"KaanPhod Music","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":220,"views":15583368,"age":999,"sig":25,"src":"youtube","lic":"embed"},{"id":"NUCu7Y7CfAc","t":"Luxury Cheema Y Ft Gur Sidhu","a":"Punjabi Song 2026","ch":"Brown Town Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":194,"views":13528475,"age":999,"sig":25,"src":"youtube","lic":"embed"},{"id":"mnXOHOUyJxU","t":"Saiyaara - Slowed + Reverb","a":"Kartik Lofi Mp3","ch":"Kartik Lofi Mp3","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":335,"views":10282801,"age":999,"sig":25,"src":"youtube","lic":"embed"},{"id":"41QvzxRhQrc","t":"Bhaja Govindam","a":"Saregama Telugu","ch":"Saregama Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":175,"views":22387851,"age":999,"sig":25,"src":"youtube","lic":"embed"},{"id":"-0xC0qo9Tgg","t":"You & Me Khasa Aala Chahar, Komal Chaudhary","a":"Nav Haryanvi","ch":"Nav Haryanvi","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":211,"views":3565286,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"depPVi2p7dI","t":"Umer Chhadai - Melina Rai Ft. NZ Shalu & Jas Bahadur Yakha (Jasu) - New Nepali Song 2026","a":"NZ SHALU","ch":"NZ SHALU","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":271,"views":521051,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"iFCAweicf_o","t":"Rehbara","a":"Abhijeet Srivastava","ch":"Abhijeet Srivastava","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":174,"views":9199768,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"0pOq8ag0Z0Y","t":"Falak Tak Chal Sath Mere","a":"Raj BROTHERS [OFFICIAL]","ch":"Raj BROTHERS [OFFICIAL]","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":371,"views":91726171,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"_9geEbZIAJM","t":"O Humdum Suniyo Re Song, Saathiya","a":"Vivek Oberoi","ch":"YRF","cat":"Throwback","cats":["Throwback"],"lang":"Hindi","moods":["party"],"dur":162,"views":44503695,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"5JoPeWHkKJg","t":"Boom Boom","a":"Dude","ch":"Think Music Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":269,"views":81786423,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"IbUcrzkMuQw","t":"Hil Pori Hila","a":"Bhau Kadam","ch":"Saregama Marathi","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":256,"views":27412527,"age":999,"sig":24,"src":"youtube","lic":"embed"},{"id":"DoaE_6Y2_8I","t":"Morni Official Music Video","a":"Darshan Raval","ch":"Indie Music Label","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":193,"views":16893762,"age":999,"sig":23,"src":"youtube","lic":"embed"},{"id":"49x5rfxmv4E","t":"Karuppa Kooda Va","a":"Think Music India","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":264,"views":95723601,"age":999,"sig":23,"src":"youtube","lic":"embed"},{"id":"Ja7Yz0MPbwI","t":"Singari Video Song","a":"Dude","ch":"Think Music Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":207,"views":86050095,"age":999,"sig":23,"src":"youtube","lic":"embed"},{"id":"xI0IEWIxUBQ","t":"ALL TRENDING HINDI SONGS 2026...PLAYLIST #asthetic #trend #fypシ","a":"Rb Lofi","ch":"Rb Lofi","cat":"Hindi Viral","cats":["Hindi Viral"],"lang":"Hindi","moods":["party"],"dur":476,"views":18419292,"age":999,"sig":22,"src":"youtube","lic":"embed"},{"id":"GL-I62QkEOs","t":"Rudra Mahakaal - Raanjha","a":"Raanjha","ch":"Raanjha","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":256,"views":17040847,"age":999,"sig":22,"src":"youtube","lic":"embed"},{"id":"An9hSD2oyFI","t":"Desi Swag","a":"Bollywood Hip Hop 2025","ch":"Asfar Ali Music","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":162,"views":353,"age":999,"sig":22,"src":"youtube","lic":"embed"},{"id":"X1xub3f7ubY","t":"Rangeen Gurnam Bhullar","a":"Diamondstar Worldwide","ch":"Diamondstar Worldwide","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":186,"views":65599239,"age":999,"sig":22,"src":"youtube","lic":"embed"},{"id":"W9mU_iKY0KI","t":"Thummak Thummak - THE VVAAN","a":"Sidharth Malhotra & Tamannaah","ch":"Zee Music Company","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":152,"views":30941699,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"sfj1JPRFm_c","t":"Fitoor [Prod. PSB Beat]","a":"Adhyaay","ch":"Adhyaay","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":208,"views":2763,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"K-QV7pf-3x8","t":"THUG - Young Shanu","a":"young Shanu","ch":"young Shanu","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":193,"views":16804,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"3_DP8RaOLEo","t":"Power Himmat sandhu","a":"Himmat Sandhu","ch":"Himmat Sandhu","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":187,"views":7221621,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"ScUITko48co","t":"Kho Jaun","a":"ffs.","ch":"ffs.","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":207,"views":91713,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"Dlct7cMrM2Y","t":"Rakhooo - Yeno Indru (Lyric Video)","a":"Vaisagh","ch":"Think Music India","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":211,"views":2987663,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"Kq0EO3IrfHY","t":"Jo Bhi Kasmein - ( Slowed + Reverb )","a":"Slowan LOFI","ch":"Slowan LOFI","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":393,"views":4961782,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"2s93cqRcqAk","t":"Mast Magan ( Slowed + Reverb ) ✨","a":"chxrrybomb","ch":"chxrrybomb","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":311,"views":8813357,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"PmuQDnWT-WI","t":"Chinni Gundelo 8K Video","a":"T-Series Telugu","ch":"T-Series Telugu","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":206,"views":18077481,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"Et8roWApm6c","t":"𝐀 𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 𝐭𝐨 𝐆𝐞𝐭 𝐋𝐨𝐬𝐭 𝐢𝐧 𝐇𝐞𝐫 𝐌𝐚𝐫𝐚𝐭𝐡𝐢 𝐁𝐞𝐚𝐮𝐭𝐲💗👀","a":"⋆.ʚଓ ּ𝐋𝗒𝗋𝗂𝖼αᥣ_αυ𝗋α_07🌷𖹭 ֶָ֢","ch":"⋆.ʚଓ ּ𝐋𝗒𝗋𝗂𝖼αᥣ_αυ𝗋α_07🌷𖹭 ֶָ֢ ","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":588,"views":1396380,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"SlRW-qNVKtE","t":"Pahije Sanju Rathod","a":"Hyundai Spotlight","ch":"Hyundai Spotlight","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":202,"views":20506179,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"2mUExx-MhNY","t":"Meri Kali Activa Da","a":"Riya singh thakur","ch":"Riya singh thakur","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":142,"views":12677756,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"iET_ZFgXqgY","t":"Chatpate Songs 🌶️ Wake Up Your Inner Dancer 💃","a":"Simiee⋆🌷","ch":"Simiee⋆🌷","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":545,"views":5256,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"P7VpiWf-OSk","t":"Songs That Make You Dance at 3AM 💃🔥","a":"Faded Mp3","ch":"Faded Mp3","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":558,"views":82318,"age":999,"sig":21,"src":"youtube","lic":"embed"},{"id":"_qlhxhL3MhQ","t":"Kuch To Hone Laga Remix Atul Diwakar Rap / Pehle Kabhi Na Hua Hal Aisa Mera","a":"ADBS Studio Official","ch":"ADBS Studio Official ","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":162,"views":13752903,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"zdz8swOQUqw","t":"Never Left","a":"SHUBH","ch":"SHUBH","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":206,"views":21840844,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"rWU4uxjm8dE","t":"Bagdo - Dj Song","a":"Raj Mawar","ch":"Vansh Records Desi","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":173,"views":4759209,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"alX-ld96FpI","t":"Sintaa - Jadugarni","a":"Hit Music Global","ch":"Hit Music Global","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":163,"views":47127206,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"ltdk4lFKnq0","t":"VIDEO","a":"T-Series Hamaar Bhojpuri","ch":"T-Series Hamaar Bhojpuri","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":161,"views":2222667,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"8aepeGB5wak","t":"#Video","a":"#Pawan Singh","ch":"Music Beats India","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":386,"views":7525643,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"cRgrrrdqbLM","t":"अफीम #Khesari Lal Yadav","a":"Kangana Sharma","ch":"Wave Music","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":227,"views":34516258,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"Cdys7CdwZac","t":"Shaayad","a":"Taba Chake","ch":"Taba Chake","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":208,"views":6337007,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"RuLnMn-S7yg","t":"Twin Strings Originals - Baat Itni Si Hai (Unplugged)","a":"Twin Strings","ch":"Twin Strings","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":230,"views":10003146,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"7jXvcbrKd88","t":"Achchi Lagti Ho (Slowed + Reverb)","a":"SSR Lofi","ch":"SSR Lofi","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":431,"views":421742,"age":999,"sig":20,"src":"youtube","lic":"embed"},{"id":"0y4SRkh-x0c","t":"WAJOOD - Rd Soni","a":"Rdsoni","ch":"Rdsoniofficial","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":189,"views":1488,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"mDQVoJ_0L8I","t":"Walk in my shoes","a":"LethaL Fouji","ch":"LethaL Fouji","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":188,"views":4401,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"d7uq7Jr35f0","t":"New Punjabi Songs 2026","a":"Unbreakable","ch":"BANG Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":186,"views":3380348,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"PSJzUYbpHX0","t":"Sumit Parta \"Tagde Karam\"","a":"T-SERIES HARYANVI","ch":"T-SERIES HARYANVI","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":164,"views":19627822,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"sz0vrNLFvz0","t":"Mann Bawra","a":"ffs.","ch":"ffs.","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":204,"views":1296222,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"FH4MW-toHL0","t":"Tere Bin 🖤 Slowed + Reverb","a":"🌙 𝕾𝖚𝖐𝖚𝖓 𝖁𝖎𝖇𝖊𝖘","ch":"🌙 𝕾𝖚𝖐𝖚𝖓 𝖁𝖎𝖇𝖊𝖘","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":269,"views":8034398,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"eQUh8f9dfvM","t":"Workout","a":"JSL feat.Ikka","ch":"Speed Records","cat":"Workout","cats":["Workout"],"lang":"Punjabi","moods":["energy"],"dur":191,"views":4854182,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"XMrZO7hH6sw","t":"Vazhithunaiye","a":"Dragon","ch":"Think Music India","cat":"Regional","cats":["Regional"],"lang":"Tamil","moods":["party"],"dur":231,"views":35768609,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"ShUIM5b5jVU","t":"5 Taara Diljit Dosanjh","a":"Latest Punjabi Songs 2026","ch":"Speed Records","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":225,"views":4156612,"age":999,"sig":19,"src":"youtube","lic":"embed"},{"id":"w497HRCK9OU","t":"Tenu Leke Jaana: Tiger Shroff","a":"The Rish","ch":"T-Series","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":177,"views":10303963,"age":999,"sig":18,"src":"youtube","lic":"embed"},{"id":"asiKifrqOlU","t":"Bloodlust - Kartik Sehrawat ft. Darksidemusic","a":"Kartik Sehrawat","ch":"Kartik Sehrawat","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":186,"views":118671,"age":999,"sig":18,"src":"youtube","lic":"embed"},{"id":"p13Y4N5y5EE","t":"My World Harvi","a":"Amber","ch":"BANG Music","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["romantic"],"dur":181,"views":11829584,"age":999,"sig":18,"src":"youtube","lic":"embed"},{"id":"0fB0gr_M7Pw","t":"Jhol (Slowed + Reverb) - Maanu x Annural Khalid","a":"Also Holic","ch":"Also Holic","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":286,"views":31743438,"age":999,"sig":18,"src":"youtube","lic":"embed"},{"id":"uQRhgbxm3gc","t":"New Song 2026","a":"New Hindi Song","ch":"HQ Studio Music","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":287,"views":1790905,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"lwpI6XyRSlU","t":"New Song 2026","a":"Gaurav Mali","ch":"Gaurav Mali","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":298,"views":3331759,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"XSoT11uusTw","t":"Tooteya Vaada","a":"Sad Emotional Rap","ch":"BollyBeatzMusic","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":134,"views":922,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"eR20KCC6oPs","t":"Na Lajai ft. Situsit","a":"Sushant KC","ch":"Sushant KC","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":229,"views":2821431,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"YWvOte53HS4","t":"SOCHTA HOON 💔","a":"Slowed + Reverb","ch":"Dex Music World","cat":"Heartbreak","cats":["Heartbreak"],"lang":"Hindi","moods":["sad"],"dur":277,"views":2487542,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"ff2Rowy_HLw","t":"DESIRE - Official Music Video","a":"JalRaj","ch":"JalRaj","cat":"Indie","cats":["Indie"],"lang":"Hindi","moods":["chill"],"dur":221,"views":313428,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"m-emfIulcmY","t":"DILJIT DOSANJH : DAARU MUKGI Jasmeen Akhtar","a":"Hania Aamir","ch":"White Hill Music","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":157,"views":19195760,"age":999,"sig":17,"src":"youtube","lic":"embed"},{"id":"v2rbuXXpqRI","t":"BAIRAAGI","a":"DEVEL","ch":"DEVEL","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":181,"views":6207624,"age":999,"sig":16,"src":"youtube","lic":"embed"},{"id":"lxdJ21Y1mOo","t":"FIGHTER - Prateek Sharma","a":"Prateek Sharma","ch":"Prateek Sharma","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":173,"views":9880,"age":999,"sig":16,"src":"youtube","lic":"embed"},{"id":"XhLVTxAsoHI","t":"PAYAL vs PITTAL Shiva Choudhary","a":"Bintu Pabra","ch":"Banger Music","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":162,"views":12773640,"age":999,"sig":16,"src":"youtube","lic":"embed"},{"id":"S-Fj_iaGHic","t":"#Video","a":"रंगबाज राजा","ch":"DRS Music Bhojpuri","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":191,"views":1485946,"age":999,"sig":16,"src":"youtube","lic":"embed"},{"id":"ftDtnvTEOYA","t":"MA HERDA CHHU ~ New Nepali Christian Worship Song 2025","a":"RAJESH CHAMLING","ch":"RAJESH CHAMLING OFFICIAL","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":360,"views":17545,"age":999,"sig":16,"src":"youtube","lic":"embed"},{"id":"8f_ggfWq15A","t":"Man Ka Chakravyuh - Raanjha","a":"Raanjha","ch":"Raanjha","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":215,"views":95206,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"ERndIjRG5FU","t":"EK DIN","a":"ZEN XO","ch":"ZEN XO","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":232,"views":6428649,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"9zQAIBFG-Vw","t":"Paardarshi","a":"Lashcurry","ch":"Saregama Music","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":288,"views":9532458,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"CFOdyeqKkuM","t":"Pincode - Catharsis x Reyy","a":"Spit Kulture","ch":"Spit Kulture","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":166,"views":4490,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"_nchpKVMPzU","t":"Lagda Na Jee","a":"Amrinder Gill","ch":"Speed Records","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":174,"views":192561,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"NF3DPpo-EXw","t":"Varinder Brar- Big Poppa","a":"Varinder Brar","ch":"Varinder Brar","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":156,"views":4693332,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"tmI1Hzr9xzw","t":"Zulmi - Bintu Pabra & Shiva Choudhary","a":"Haryanvi Song","ch":"Real Music","cat":"Haryanvi","cats":["Haryanvi"],"lang":"Haryanvi","moods":["attitude"],"dur":207,"views":12951754,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"3fi9G8G9gdg","t":"Jhumka Jhulaniya","a":"FULL SONG","ch":"GUN GOLD MUSIC","cat":"Bhojpuri","cats":["Bhojpuri"],"lang":"Bhojpuri","moods":["party"],"dur":458,"views":9960205,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"CO7LGZO9yDg","t":"Basaiko Suplakhe","a":"OSR Digital","ch":"OSR Digital","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":280,"views":4680306,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"iO_pNJKE8zA","t":"CHANDANA","a":"Davakhar Films","ch":"Davakhar Films","cat":"Regional","cats":["Regional"],"lang":"Marathi","moods":["party"],"dur":308,"views":5326546,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"VAb-J6uIGkc","t":"Kamariya 8K Video Song","a":"STREE","ch":"T-Series","cat":"Party","cats":["Party"],"lang":"Hindi","moods":["party"],"dur":183,"views":3240181,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"2yAvSlli27E","t":"New lofi song","a":"AUR Waves","ch":"AUR Waves ","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":267,"views":4228971,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"v-i8_YB9IzQ","t":"Jaani Tera Naa (Full Video) Sunanda Sharma","a":"Punjab Di Shaan","ch":"Punjab Di Shaan","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":206,"views":11807371,"age":999,"sig":15,"src":"youtube","lic":"embed"},{"id":"7oJT-ujG-vY","t":"Top 10 Instagram Trending Songs 2026 (Hindi & Punjabi)","a":"Stagione Digital","ch":"Stagione Digital","cat":"Reels Hits","cats":["Reels Hits"],"lang":"Hindi","moods":["party"],"dur":71,"views":413247,"age":999,"sig":14,"src":"youtube","lic":"embed"},{"id":"zxbDTgRivGI","t":"GUTS : OFFICIAL VIDEO","a":"Amrit Maan","ch":"Amrit Maan","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":171,"views":4506185,"age":999,"sig":14,"src":"youtube","lic":"embed"},{"id":"wWFIEbp-rJo","t":"Challa Tiger","a":"Singhjeet","ch":"DAKU x RECORDS ","cat":"Punjabi Viral","cats":["Punjabi Viral"],"lang":"Punjabi","moods":["party"],"dur":359,"views":7145540,"age":999,"sig":14,"src":"youtube","lic":"embed"},{"id":"ofJ0PIWtnY8","t":"Dilko Dhoka","a":"Paul Shah","ch":"SAMJHAUTA TV and MUSIC TOPIC TV","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":267,"views":110258,"age":999,"sig":14,"src":"youtube","lic":"embed"},{"id":"rEYxHRDL2_o","t":"Gayo Ta Gayo","a":"Sushant KC","ch":"Sushant KC","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":187,"views":1612244,"age":999,"sig":14,"src":"youtube","lic":"embed"},{"id":"DLpM17ibiL4","t":"New Song 2026","a":"Prakash Jojawar","ch":"Prakash Jojawar","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":327,"views":1967990,"age":999,"sig":13,"src":"youtube","lic":"embed"},{"id":"ZYD8Jf1n5XM","t":"Raj Kumar - NAVIN (Prod. By - POZTVE)","a":"Spit Kulture","ch":"Spit Kulture","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":150,"views":2884,"age":999,"sig":13,"src":"youtube","lic":"embed"},{"id":"5JrWevPXa1w","t":"Viral Vayyari Video Song 8K","a":"Junior","ch":"Aditya Music","cat":"Regional","cats":["Regional"],"lang":"Telugu","moods":["party"],"dur":286,"views":1383283,"age":999,"sig":13,"src":"youtube","lic":"embed"},{"id":"bCQhYc-_gEM","t":"Tu Mera Tha Hi Nahi 💔","a":"Swarnica","ch":"Swarnica","cat":"Heartbreak","cats":["Heartbreak"],"lang":"Hindi","moods":["sad"],"dur":409,"views":205758,"age":999,"sig":12,"src":"youtube","lic":"embed"},{"id":"vhNhfIrqYa8","t":"Sheran Da Shikaar","a":"Aman. 🌀","ch":"Aman. 🌀","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":197,"views":4208,"age":999,"sig":12,"src":"youtube","lic":"embed"},{"id":"iVtnYfq1Dpw","t":"FAKIRA","a":"aditi_editz","ch":"aditi_editz","cat":"Lo-Fi","cats":["Lo-Fi"],"lang":"Hindi","moods":["chill"],"dur":328,"views":339904,"age":999,"sig":12,"src":"youtube","lic":"embed"},{"id":"dzrvlCCVLHk","t":"Glassy","a":"Jazzy B","ch":"Speed Records","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":336,"views":36141,"age":999,"sig":12,"src":"youtube","lic":"embed"},{"id":"MOUW_mi6RZM","t":"LOBBY","a":"Desi Rock","ch":"Desi Rock","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":238,"views":1877150,"age":999,"sig":11,"src":"youtube","lic":"embed"},{"id":"A7JsJlfQVCQ","t":"Main Nachdi - 8K","a":"Saunkan Saunkanay 2","ch":"Tips Punjabi","cat":"Party","cats":["Party"],"lang":"Punjabi","moods":["party"],"dur":175,"views":1751001,"age":999,"sig":11,"src":"youtube","lic":"embed"},{"id":"jhyikWnwoRU","t":"New Song 2026","a":"Sagar Bairagi","ch":"Sagar Bairagi ","cat":"Bollywood","cats":["Bollywood"],"lang":"Hindi","moods":["romantic"],"dur":266,"views":795223,"age":999,"sig":10,"src":"youtube","lic":"embed"},{"id":"2Uwni8NXfZY","t":"SELFISH - Prateek Sharma","a":"Prateek Sharma","ch":"Prateek Sharma","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":135,"views":10744,"age":999,"sig":9,"src":"youtube","lic":"embed"},{"id":"szioZL2J94E","t":"Sakalaka Boom Boom","a":"Deepika Bayambu Magar","ch":"Deepika Bayambu Magar","cat":"Nepali","cats":["Nepali"],"lang":"Nepali","moods":["chill"],"dur":561,"views":382956,"age":999,"sig":9,"src":"youtube","lic":"embed"},{"id":"lN-J4WSFgpE","t":"TRIPLE 7 – STREET TALK","a":"Triple7","ch":"Triple7","cat":"Rap","cats":["Rap"],"lang":"Hindi","moods":["attitude"],"dur":143,"views":8229,"age":999,"sig":8,"src":"youtube","lic":"embed"}];</script>
+<script>
+/* ============ state ============ */
+const CATALOG_URL = '?catalog=1';
+const GRADS = [
+  ['#8B5CF6','#FF4D6D'], ['#D8FF3E','#0EA5E9'], ['#FF7A18','#AF002D'],
+  ['#00C2A8','#1E3A8A'], ['#F472B6','#7C3AED'], ['#FACC15','#B45309'],
+  ['#38BDF8','#1E1B4B'], ['#A3E635','#166534'], ['#FB7185','#4C1D95']
+];
+const MOODS = [
+  {k:'chill',   l:'Chill',        s:'slow, easy, late night'},
+  {k:'romantic',l:'Romantic',     s:'dil se, soft'},
+  {k:'sad',     l:'Heartbreak',   s:'2 AM, missing someone'},
+  {k:'party',   l:'Party',        s:'loud, main character'},
+  {k:'attitude',l:'Attitude',     s:'walk-in energy'},
+  {k:'energy',  l:'Workout',      s:'gym, fast'}
+];
+const NAV_ICONS = {
+  home:'<path d="M3 10l9-7 9 7v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/>',
+  discover:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  viral:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  playlists:'<path d="M4 6h11"/><path d="M4 12h11"/><path d="M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M21 16V7l-3 1"/>',
+  library:'<path d="M4 4h5v16H4zM11 4h4v16h-4z"/><path d="M17 5l3 14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>'
+};
+const NAV = [
+  ['home','Home'],['discover','Discover'],['viral','Viral'],['playlists','Playlists'],
+  ['library','Library'],['search','Search'],['profile','Profile']
+];
+
+const S = {
+  tracks:[], byId:new Map(), plays:{},
+  playlists:[], recent:[], likes:[], prefs:{langs:[],moods:[]},
+  queue:[], qi:-1, shuffle:false, repeat:'off', playing:false,
+  view:'home', arg:null, q:'', filter:'all', loaded:false
+};
+
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem('zarv_'+k); return v?JSON.parse(v):d }catch(e){ return d } },
+  set(k,v){ try{ localStorage.setItem('zarv_'+k, JSON.stringify(v)) }catch(e){} }
+};
+
+/* ============ utils ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s=Math.max(0,Math.floor(s||0)); const m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0') };
+const fmtV = n => n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':String(n||0);
+const uid = () => Math.random().toString(36).slice(2,9);
+const art = id => 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+const artBig = id => 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+const grad = i => { const g=GRADS[i%GRADS.length]; return 'linear-gradient(135deg,'+g[0]+','+g[1]+')' };
+
+let toastT;
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2200) }
+
+/* ============ boot ============ */
+async function boot(){
+  S.playlists = LS.get('playlists', []);
+  S.recent = LS.get('recent', []);
+  S.likes = LS.get('likes', []);
+  S.plays = LS.get('plays', {});
+  S.prefs = LS.get('prefs', {langs:[],moods:[]});
+  renderShell();
+  route();
+  try{
+    let data;
+    if(window.ZARVIN_CATALOG){
+      data = {tracks: window.ZARVIN_CATALOG};
+    } else {
+      const r = await fetch(CATALOG_URL, {cache:'no-store'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      data = await r.json();
+    }
+    S.tracks = Array.isArray(data.tracks)?data.tracks:[];
+    S.tracks.forEach(t=>S.byId.set(t.id,t));
+    S.loaded = true;
+    if(!S.playlists.length) seedPlaylists();
+    route();
+  }catch(e){
+    $('#view').innerHTML = '<div class="empty" style="margin-top:40px"><b>Catalog unavailable</b>'+
+      'Could not load the track catalog. ' + esc(e.message) + '</div>';
+  }
+}
+
+function renderShell(){
+  const navHtml = NAV.map(([k,l])=>
+    '<a href="#/'+k+'" data-k="'+k+'" class="'+(S.view===k?'on':'')+'"><svg viewBox="0 0 24 24">'+
+    (NAV_ICONS[k]||'')+'</svg><span>'+l+'</span></a>').join('');
+  $('#nav').innerHTML = navHtml;
+  $('#side').innerHTML =
+    '<div class="brand serif"><b>ZARVIN</b><span>.MUSIC</span></div>' +
+    NAV.map(([k,l])=>'<a href="#/'+k+'" data-k="'+k+'"><svg viewBox="0 0 24 24">'+
+      (NAV_ICONS[k]||'')+'</svg>'+l+'</a>').join('') +
+    '<div style="margin-top:auto;padding:10px;color:#6E6E7C;font-size:10.5px;line-height:1.5">'+
+    'Verified catalog<br>Official embeds only</div>';
+  markNav();
+}
+function markNav(){
+  document.querySelectorAll('[data-k]').forEach(a=>{
+    a.classList.toggle('on', a.getAttribute('data-k')===S.view);
+  });
+}
+
+/* ============ router ============ */
+function go(v){ location.hash = '#/'+v }
+function route(){
+  const h = (location.hash||'#/home').replace(/^#\/?/,'');
+  const [v, ...rest] = h.split('/');
+  S.view = v || 'home';
+  S.arg = rest.join('/') || null;
+  if(!S.loaded && v!=='search'){ /* wait for catalog */ }
+  markNav();
+  window.scrollTo({top:0,behavior:'instant'});
+  if(S.view==='shared') return renderShared(S.arg);
+  const map = {home:renderHome, discover:renderDiscover, viral:renderViral, playlists:renderPlaylists,
+    library:renderLibrary, search:renderSearch, profile:renderProfile, playlist:renderPlaylist,
+    mood:renderMood, artist:renderArtist, now:renderNow};
+  (map[S.view] || renderHome)();
+}
+
+/* ============ derived data ============ */
+const bySig = () => [...S.tracks].sort((a,b)=>b.sig-a.sig);
+const byAge = () => [...S.tracks].sort((a,b)=>a.age-b.age);
+const inCat = c => S.tracks.filter(t=>t.cats.includes(c));
+const inMood = m => S.tracks.filter(t=>t.moods.includes(m));
+const topArtists = () => {
+  const m = new Map();
+  S.tracks.forEach(t=>{ if(!t.a) return; const k=t.a.toLowerCase();
+    const e = m.get(k)||{name:t.a, n:0, sig:0, id:t.id};
+    e.n++; e.sig=Math.max(e.sig,t.sig); m.set(k,e) });
+  return [...m.values()].sort((a,b)=>b.n-a.n || b.sig-a.sig);
+};
+
+function seedPlaylists(){
+  const defs = [
+    ['2 AM Thoughts','For the hours you do not talk about', ['chill'], 16],
+    ['Main Character Energy','Walk in like the song was written for you', ['attitude','party'], 18],
+    ['Dil Se','Soft, honest, a little too much', ['romantic'], 16],
+    ['No Contact Era','Do not text them back', ['sad','romantic'], 14],
+    ['Desi Boy Vibes','Punjabi and Haryanvi on repeat', ['party'], 16],
+    ['Gym Motivation','Loud enough to finish the set', ['energy','party'], 14]
+  ];
+  const make = (name,desc,moods,n,idx)=>{
+    let pool = S.tracks.filter(t=>moods.some(m=>t.moods.includes(m)));
+    if(pool.length < 6) pool = bySig();
+    const picks = pool.sort((a,b)=>b.sig-a.sig).slice(0,n);
+    return {id:uid(), name, desc, g:idx%GRADS.length, tracks:picks.map(t=>t.id),
+            pub:true, seed:true, at:Date.now()};
+  };
+  S.playlists = defs.map((d,i)=>make(d[0],d[1],d[2],d[3],i));
+  savePlaylists();
+}
+function savePlaylists(){ LS.set('playlists', S.playlists) }
+function plById(id){ return S.playlists.find(p=>p.id===id) }
+
+/* ============ components ============ */
+function card(t){
+  return '<div class="card"><img class="art" src="'+art(t.id)+'" alt="" loading="lazy" onerror="this.src=\''+artBig(t.id)+'\'">'+
+    '<button class="play-fab" aria-label="Play '+esc(t.t)+'" onclick="event.stopPropagation();playId(\''+t.id+'\')">'+
+    '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>'+
+    '<div class="t">'+esc(t.t)+'</div><div class="a">'+esc(t.a)+'</div></div>';
+}
+function rail(list){ return '<div class="rail">'+list.map(card).join('')+'</div>' }
+
+function row(t, i, opts){
+  const o = opts||{};
+  const active = S.queue[S.qi] && S.queue[S.qi].id===t.id;
+  return '<div class="row '+(active?'act':'')+'" '+(o.drag?'draggable="true"':'')+
+    ' data-id="'+t.id+'" onclick="playFromRow(\''+t.id+'\',\''+(o.ctx||'')+'\')">'+
+    (o.drag?'<span class="grab" aria-hidden="true">⠿</span>':'<span class="n">'+(i+1)+'</span>')+
+    '<img src="'+art(t.id)+'" alt="" loading="lazy">'+
+    '<div class="meta"><div class="t">'+esc(t.t)+'</div><div class="a">'+esc(t.a)+' · '+esc(t.lang)+'</div></div>'+
+    '<span class="sig">'+t.sig+'</span>'+
+    '<span class="d">'+fmt(t.dur)+'</span>'+
+    (o.remove?'<button class="mini" style="padding:0 7px" aria-label="Move up" onclick="event.stopPropagation();moveTrack(\''+o.pl+'\',\''+t.id+'\',-1)">↑</button>'+
+      '<button class="mini" style="padding:0 7px" aria-label="Move down" onclick="event.stopPropagation();moveTrack(\''+o.pl+'\',\''+t.id+'\',1)">↓</button>'+
+      '<button class="mini danger" style="padding:0 8px" aria-label="Remove" onclick="event.stopPropagation();removeFromPlaylist(\''+o.pl+'\',\''+t.id+'\')">✕</button>':'')+
+    '</div>';
+}
+
+/* ============ views ============ */
+function renderHome(){
+  const top = bySig();
+  const hero = top.slice(0,7);
+  const genz = top.filter(t=>t.lang==='Hindi'||t.lang==='Punjabi').slice(0,14);
+  const fresh = byAge().filter(t=>t.age<9).slice(0,14);
+  const artists = topArtists().slice(0,10);
+  const recent = S.recent.map(id=>S.byId.get(id)).filter(Boolean).slice(0,12);
+  const pls = S.playlists.slice(0,6);
+
+  $('#view').innerHTML = `
+  <section class="hero">
+    <div class="hero-kicker">For Indian Gen Z</div>
+    <h1>The internet's<br>soundtrack.</h1>
+    <p>Discover the songs your generation cannot stop playing. Built on real catalog data, played through official embeds.</p>
+    <div class="hero-cta">
+      <button class="btn btn-p" onclick="go('viral')">Explore viral songs</button>
+      <button class="btn btn-s" onclick="openCreate()">Create a playlist</button>
+    </div>
+    <div class="hero-strip">${hero.map(t=>'<img class="hero-art" src="'+art(t.id)+'" alt="'+esc(t.t)+'" onclick="playId(\''+t.id+'\')">').join('')}</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Trending signals</h2><a href="#/viral">See all</a></div>
+    <p class="sec-note">Signal score is computed from public YouTube view counts, upload age and how often a track appeared across discovery queries. Not Instagram analytics.</p>
+    ${rail(top.slice(0,14))}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Today's Gen Z selection</h2><span class="sub">Hindi + Punjabi</span></div>
+    ${rail(genz)}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Mood</h2><a href="#/discover">All moods</a></div>
+    <div class="chips">${MOODS.map(m=>'<button class="chip" onclick="go(\'mood/'+m.k+'\')">'+m.l+'</button>').join('')}</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Your playlists</h2><a href="#/playlists">All</a></div>
+    <div class="grid">${pls.map(plCard).join('')}</div>
+  </section>
+
+  ${recent.length?`<section class="sec"><div class="sec-h"><h2>Recently played</h2></div>${rail(recent)}</section>`:''}
+
+  <section class="sec">
+    <div class="sec-h"><h2>Fresh drops</h2><span class="sub">Uploaded in the last 9 months</span></div>
+    ${rail(fresh)}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Featured artists</h2></div>
+    <div class="rail">${artists.map(a=>'<div class="card" onclick="go(\'artist/'+encodeURIComponent(a.name)+'\')">'+
+      '<img class="art" src="'+art(a.id)+'" alt="" style="border-radius:50%" loading="lazy">'+
+      '<div class="t" style="text-align:center">'+esc(a.name)+'</div>'+
+      '<div class="a" style="text-align:center">'+a.n+' track'+(a.n>1?'s':'')+'</div></div>').join('')}</div>
+  </section>
+
+  <div class="hr"></div>
+  <p class="disclaimer">
+    ${S.tracks.length} verified tracks. Metadata comes from public YouTube listings; playback uses the official YouTube embed.
+    No audio is downloaded or re-hosted. This build stores your playlists in this browser. Signal scores are ZARVIN's own ranking, not platform statistics.
+  </p>`;
+}
+
+function renderDiscover(){
+  const cats = [...new Set(S.tracks.flatMap(t=>t.cats))].sort();
+  const langs = [...new Set(S.tracks.map(t=>t.lang))].sort();
+  const shown = S.filter==='all' ? bySig() : S.tracks.filter(t=>t.cats.includes(S.filter) || t.lang===S.filter);
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:16px">
+    <div class="sec-h"><h2>Discover</h2><span class="sub">${S.tracks.length} tracks</span></div>
+    <div class="chips" style="margin-bottom:14px">
+      <button class="chip ${S.filter==='all'?'on':''}" onclick="setFilter('all')">All</button>
+      ${langs.map(l=>'<button class="chip '+(S.filter===l?'on':'')+'" onclick="setFilter(\''+esc(l)+'\')">'+esc(l)+'</button>').join('')}
+    </div>
+    <div class="chips" style="margin-bottom:16px">
+      ${cats.map(c=>'<button class="chip '+(S.filter===c?'on':'')+'" onclick="setFilter(\''+esc(c)+'\')">'+esc(c)+'</button>').join('')}
+    </div>
+    <div class="rows">${shown.slice(0,60).map((t,i)=>row(t,i,{ctx:'discover'})).join('')}</div>
+  </div>`;
+}
+function setFilter(f){ S.filter=f; renderDiscover() }
+
+function renderViral(){
+  const top = bySig();
+  const rising = top.filter(t=>t.age<12).slice(0,14);
+  const early = byAge().filter(t=>t.age<6 && t.sig>25).slice(0,14);
+  const played = Object.entries(S.plays).sort((a,b)=>b[1]-a[1]).map(([id])=>S.byId.get(id)).filter(Boolean).slice(0,10);
+  const saved = S.likes.map(id=>S.byId.get(id)).filter(Boolean);
+  const byLang = {};
+  top.forEach(t=>{ (byLang[t.lang] ||= []).push(t) });
+
+  $('#view').innerHTML = `
+  <section class="sec" style="margin-top:16px">
+    <div class="sec-h"><h2>Viral</h2><span class="sub">Ranked by ZARVIN signal</span></div>
+    <p class="sec-note">We do not have access to Instagram's analytics. Signal is derived from public YouTube data: view counts, upload age, and cross-query frequency. Treat it as a discovery ranking, not a claim about Reels usage.</p>
+    ${rail(rising.slice(0,12))}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Before viral</h2><span class="sub">Recent uploads with momentum</span></div>
+    ${early.length?`<div class="rows">${early.map((t,i)=>row(t,i,{ctx:'viral'})).join('')}</div>`:'<div class="empty"><b>Not enough recent uploads yet</b>This section fills as newer tracks enter the catalog.</div>'}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Top 20 by signal</h2></div>
+    <div class="rows">${top.slice(0,20).map((t,i)=>row(t,i,{ctx:'viral'})).join('')}</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Most played on ZARVIN</h2><span class="sub">Your device only</span></div>
+    ${played.length?`<div class="rows">${played.map((t,i)=>row(t,i,{ctx:'viral'})).join('')}</div>`:'<div class="empty"><b>Nothing played yet</b>Play a track and this list starts building locally.</div>'}
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Most saved by you</h2></div>
+    ${saved.length?`<div class="rows">${saved.slice(0,12).map((t,i)=>row(t,i,{ctx:'viral'})).join('')}</div>`:'<div class="empty"><b>No saves yet</b>Tap the heart in the player to save a track.</div>'}
+  </section>
+
+  ${Object.keys(byLang).sort().map(l=>`
+    <section class="sec">
+      <div class="sec-h"><h2>${esc(l)} chart</h2><span class="sub">${byLang[l].length} tracks</span></div>
+      <div class="rows">${byLang[l].slice(0,8).map((t,i)=>row(t,i,{ctx:'viral'})).join('')}</div>
+    </section>`).join('')}`;
+}
+
+function plCard(p){
+  const g = GRADS[p.g % GRADS.length];
+  return '<div class="pl-card" onclick="go(\'playlist/'+p.id+'\')">'+
+    '<div class="pl-cover"><div class="gl" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')"></div>'+
+    '<span>'+esc(p.name)+'</span></div>'+
+    '<div class="pl-body"><div class="t">'+esc(p.name)+'</div><div class="c">'+p.tracks.length+' tracks</div></div></div>';
+}
+
+function renderPlaylists(){
+  $('#view').innerHTML = `
+  <section class="sec" style="margin-top:16px">
+    <div class="sec-h"><h2>Your playlists</h2><button class="mini" onclick="openCreate()">+ New</button></div>
+    ${S.playlists.length?`<div class="grid">${S.playlists.map(plCard).join('')}</div>`
+      :'<div class="empty"><b>No playlists yet</b>Create one, or start from a mood.</div>'}
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Start from a mood</h2></div>
+    <div class="chips">${MOODS.map(m=>'<button class="chip" onclick="go(\'mood/'+m.k+'\')">'+m.l+'</button>').join('')}</div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Drop your sound</h2></div>
+    <p class="sec-note">Paste a YouTube, Spotify, Apple Music or SoundCloud link. YouTube links become playable through the official embed. Other providers are saved as references, because their audio cannot be played outside their own player.</p>
+    <button class="btn btn-s" onclick="openDrop()">Paste a link</button>
+  </section>`;
+}
+
+function renderPlaylist(id){
+  const p = plById(id);
+  if(!p){ $('#view').innerHTML = '<div class="empty" style="margin-top:30px"><b>Playlist not found</b>It may have been deleted on this device.</div>'; return }
+  const g = GRADS[p.g % GRADS.length];
+  const tracks = p.tracks.map(tid=>S.byId.get(tid)).filter(Boolean);
+  $('#view').innerHTML = `
+  <div class="pl-head">
+    <div class="cov"><div style="position:absolute;inset:0;background:linear-gradient(135deg,${g[0]},${g[1]})"></div>
+      <span class="serif" style="position:relative;color:#fff;font-size:13px;padding:8px;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)">${esc(p.name)}</span></div>
+    <div><h1>${esc(p.name)}</h1><div class="m">${tracks.length} tracks · ${p.pub?'Public':'Private'}${p.seed?' · Curated':''}</div></div>
+  </div>
+  ${p.desc?`<p class="sec-note" style="margin-top:12px">${esc(p.desc)}</p>`:''}
+  <div class="pl-tools">
+    <button class="btn btn-p" onclick="playPlaylist('${p.id}')">Play</button>
+    <button class="mini" onclick="shufflePlay('${p.id}')">Shuffle</button>
+    <button class="mini" onclick="openEdit('${p.id}')">Edit</button>
+    <button class="mini" onclick="sharePlaylist('${p.id}')">Share</button>
+    <button class="mini" onclick="openAdd('${p.id}')">+ Add tracks</button>
+  </div>
+  ${tracks.length?`<div class="rows" id="plRows">${tracks.map((t,i)=>row(t,i,{ctx:'pl:'+p.id,drag:true,remove:true,pl:p.id})).join('')}</div>`
+    :'<div class="empty"><b>Empty playlist</b>Add tracks from Discover or drop a link.</div>'}
+  <p class="disclaimer">Use the arrows to reorder (drag also works on desktop). Changes save on this device.</p>`;
+  enableDrag(p.id);
+}
+
+function renderMood(m){
+  const mood = MOODS.find(x=>x.k===m) || MOODS[0];
+  let pool = inMood(mood.k);
+  if(pool.length<6){
+    const fallback = mood.k==='sad'?['romantic','chill']:mood.k==='energy'?['party','attitude']:['party'];
+    pool = S.tracks.filter(t=>fallback.some(f=>t.moods.includes(f)));
+  }
+  const ranked = [...pool].sort((a,b)=>b.sig-a.sig).slice(0,20);
+  $('#view').innerHTML = `
+  <div class="hero" style="margin-top:14px">
+    <div class="hero-kicker">Mood DNA</div>
+    <h1 style="font-size:clamp(28px,8vw,44px)">${esc(mood.l)}</h1>
+    <p>${esc(mood.s)}. Built from ${pool.length} matching tracks in the catalog.</p>
+    <div class="hero-cta">
+      <button class="btn btn-p" onclick="playList(byMood('${mood.k}'),0)">Play this mood</button>
+      <button class="btn btn-s" onclick="saveMoodPlaylist('${mood.k}')">Save as playlist</button>
+    </div>
+  </div>
+  <div class="sec"><div class="rows">${ranked.map((t,i)=>row(t,i,{ctx:'mood:'+mood.k})).join('')}</div></div>
+  <p class="disclaimer">Mood tags are editorial labels assigned during catalog build. They are not audio analysis.</p>`;
+}
+function byMood(k){
+  let pool = inMood(k);
+  if(pool.length<6){
+    const fb = k==='sad'?['romantic','chill']:k==='energy'?['party','attitude']:['party'];
+    pool = S.tracks.filter(t=>fb.some(f=>t.moods.includes(f)));
+  }
+  return [...pool].sort((a,b)=>b.sig-a.sig).slice(0,20);
+}
+function saveMoodPlaylist(k){
+  const mood = MOODS.find(x=>x.k===k)||MOODS[0];
+  const p = {id:uid(), name:mood.l+' · '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),
+    desc:mood.s, g:Math.floor(Math.random()*GRADS.length), tracks:byMood(k).map(t=>t.id),
+    pub:true, at:Date.now()};
+  S.playlists.unshift(p); savePlaylists(); toast('Playlist saved'); go('playlist/'+p.id);
+}
+
+let currentArtist = '';
+function playArtist(){
+  const list = S.tracks.filter(t=>(t.a||'').toLowerCase()===currentArtist.toLowerCase()).sort((a,b)=>b.sig-a.sig);
+  playList(list, 0);
+}
+function renderArtist(name){
+  const n = decodeURIComponent(name||'');
+  currentArtist = n;
+  const list = S.tracks.filter(t=>(t.a||'').toLowerCase()===n.toLowerCase()).sort((a,b)=>b.sig-a.sig);
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:18px">
+    <div class="sec-h"><h2>${esc(n)}</h2><span class="sub">${list.length} tracks</span></div>
+    <button class="btn btn-p" onclick="playArtist()">Play all</button>
+    <div class="rows" style="margin-top:14px">${list.map((t,i)=>row(t,i,{ctx:'artist'})).join('')}</div>
+    <p class="disclaimer">Artist names are parsed from public track metadata and may be incomplete for label uploads.</p>
+  </div>`;
+}
+
+function renderLibrary(){
+  const saved = S.likes.map(id=>S.byId.get(id)).filter(Boolean);
+  const recent = S.recent.map(id=>S.byId.get(id)).filter(Boolean);
+  $('#view').innerHTML = `
+  <section class="sec" style="margin-top:16px">
+    <div class="sec-h"><h2>Library</h2><span class="sub">Stored on this device</span></div>
+    <div class="stat">
+      <div><b>${S.playlists.length}</b>playlists</div>
+      <div><b>${saved.length}</b>saved</div>
+      <div><b>${recent.length}</b>played</div>
+      <div><b>${S.tracks.length}</b>catalog</div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Saved tracks</h2></div>
+    ${saved.length?`<div class="rows">${saved.map((t,i)=>row(t,i,{ctx:'library'})).join('')}</div>`
+      :'<div class="empty"><b>Nothing saved</b>Use the heart button while a track plays.</div>'}
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>History</h2><button class="mini danger" onclick="clearHistory()">Clear</button></div>
+    ${recent.length?`<div class="rows">${recent.slice(0,30).map((t,i)=>row(t,i,{ctx:'library'})).join('')}</div>`
+      :'<div class="empty"><b>No history</b>Playback history stays on this device.</div>'}
+  </section>`;
+}
+function clearHistory(){ S.recent=[]; LS.set('recent',[]); renderLibrary(); toast('History cleared') }
+
+function renderSearch(){
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:16px">
+    <div class="sec-h"><h2>Search</h2></div>
+    <input class="field" id="q" placeholder="Songs, artists, languages" value="${esc(S.q)}" oninput="onSearch(this.value)" autocomplete="off">
+    <div id="results" style="margin-top:14px"></div>
+  </div>`;
+  if(S.q) onSearch(S.q); else showSearchDefault();
+}
+function showSearchDefault(){
+  const cats = [...new Set(S.tracks.flatMap(t=>t.cats))].sort().slice(0,10);
+  $('#results').innerHTML = '<div class="chips" style="margin-bottom:16px">'+
+    cats.map(c=>'<button class="chip" onclick="onSearch(\''+esc(c)+'\')">'+esc(c)+'</button>').join('')+'</div>'+
+    '<div class="rows">'+bySig().slice(0,12).map((t,i)=>row(t,i,{ctx:'search'})).join('')+'</div>';
+}
+let searchT;
+function onSearch(v){
+  S.q = v;
+  clearTimeout(searchT);
+  searchT = setTimeout(()=>{
+    const q = v.trim().toLowerCase();
+    if(!q){ showSearchDefault(); return }
+    const hits = S.tracks.filter(t=>
+      (t.t||'').toLowerCase().includes(q) ||
+      (t.a||'').toLowerCase().includes(q) ||
+      (t.lang||'').toLowerCase().includes(q) ||
+      (t.cats||[]).join(' ').toLowerCase().includes(q)
+    ).sort((a,b)=>b.sig-a.sig);
+    $('#results').innerHTML = hits.length
+      ? '<div class="sec-h"><h2 style="font-size:14px">'+hits.length+' results</h2></div><div class="rows">'+
+        hits.slice(0,40).map((t,i)=>row(t,i,{ctx:'search'})).join('')+'</div>'
+      : '<div class="empty"><b>No matches</b>Try an artist name or a language.</div>';
+  }, 120);
+}
+
+function renderProfile(){
+  const saved = S.likes.length, pls = S.playlists.length;
+  const top = topArtists()[0];
+  const langs = [...new Set(S.recent.map(id=>S.byId.get(id)).filter(Boolean).map(t=>t.lang))];
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:18px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="avatar" style="width:64px;height:64px;font-size:22px">Z</div>
+      <div><div style="font-size:19px;font-weight:650;letter-spacing:-.02em">Your profile</div>
+      <div style="color:var(--dim);font-size:12.5px">Listener${langs.length?' · '+esc(langs.slice(0,3).join(', ')):''}</div></div>
+    </div>
+    <div class="stat"><div><b>${pls}</b>playlists</div><div><b>${saved}</b>saved</div><div><b>${S.recent.length}</b>played</div></div>
+  </div>
+  <section class="sec">
+    <div class="sec-h"><h2>Music personality</h2></div>
+    <p class="sec-note">Four questions, one shareable card. Built from your answers, not from listening data.</p>
+    <button class="btn btn-s" onclick="openPersonality()">Take the quiz</button>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Playlist aesthetic generator</h2></div>
+    <p class="sec-note">Names, descriptions and cover gradients for your next playlist.</p>
+    <button class="btn btn-s" onclick="openAesthetic()">Generate</button>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2>Data and privacy</h2></div>
+    <div class="rows" style="gap:8px">
+      <button class="mini" onclick="openDrop()">Drop your sound</button>
+      <button class="mini danger" onclick="wipeAll()">Erase local data</button>
+    </div>
+    <p class="disclaimer">Playlists, history and saves live in this browser only. There is no account system in this build, so nothing syncs across devices. Playback runs through YouTube's official player.</p>
+  </section>`;
+}
+function wipeAll(){
+  ['playlists','recent','likes','plays','prefs'].forEach(k=>localStorage.removeItem('zarv_'+k));
+  S.playlists=[];S.recent=[];S.likes=[];S.plays={};S.prefs={langs:[],moods:[]};
+  seedPlaylists(); toast('Local data erased'); go('home');
+}
+
+function renderNow(){
+  const t = S.queue[S.qi];
+  if(!t){ go('home'); return }
+  const liked = S.likes.includes(t.id);
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:18px;text-align:center">
+    <img src="${artBig(t.id)}" alt="" style="width:min(76vw,320px);border-radius:20px;margin:0 auto;box-shadow:0 24px 60px rgba(0,0,0,.6)">
+    <h1 class="serif" style="font-size:26px;margin:18px 0 4px;line-height:1.1">${esc(t.t)}</h1>
+    <div style="color:var(--dim);font-size:13px">${esc(t.a)}</div>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="mini" onclick="toggleLike('${t.id}')">${liked?'♥ Saved':'♡ Save'}</button>
+      <button class="mini" onclick="openAddTo('${t.id}')">+ Playlist</button>
+      <button class="mini" onclick="goArtistCurrent()">Artist</button>
+    </div>
+    <div style="margin-top:18px;color:var(--dim2);font-size:11.5px;line-height:1.6">
+      <span class="tag">${esc(t.lang)}</span><span class="tag">${esc(t.cat)}</span><span class="tag">Signal ${t.sig}</span><br>
+      ${fmtV(t.views)} views on YouTube · ${t.age<1?'this month':Math.round(t.age)+' months old'}<br>
+      Lyrics are not licensed in this build.
+    </div>
+  </div>`;
+}
+
+function goArtistCurrent(){
+  const t = S.queue[S.qi]; if(!t) return;
+  go('artist/' + encodeURIComponent(t.a || 'Unknown artist'));
+}
+
+function renderShared(data){
+  let payload;
+  try{ payload = JSON.parse(decodeURIComponent(escape(atob(data)))) }catch(e){ payload=null }
+  if(!payload || !payload.n){ $('#view').innerHTML='<div class="empty" style="margin-top:30px"><b>Link not readable</b>This share link is damaged.</div>'; return }
+  const tracks = (payload.t||[]).map(id=>S.byId.get(id)).filter(Boolean);
+  $('#view').innerHTML = `
+  <div class="sec" style="margin-top:18px">
+    <div class="hero-kicker">Shared with you</div>
+    <h1 class="serif" style="font-size:30px;margin:8px 0 6px">${esc(payload.n)}</h1>
+    <div style="color:var(--dim);font-size:13px">${tracks.length} tracks${payload.f?' · from '+esc(payload.f):''}</div>
+    <div class="pl-tools"><button class="btn btn-p" onclick="playList(S.tracks.filter(t=>${JSON.stringify(payload.t||[])}.includes(t.id)),0)">Play</button>
+    <button class="btn btn-s" onclick="importShared()">Save to my playlists</button></div>
+    <div class="rows">${tracks.map((t,i)=>row(t,i,{ctx:'shared'})).join('')}</div>
+  </div>`;
+  window.__shared = payload;
+}
+function importShared(){
+  const p = window.__shared; if(!p) return;
+  S.playlists.unshift({id:uid(), name:(p.n||'Shared playlist'), desc:'Imported from a share link',
+    g:Math.floor(Math.random()*GRADS.length), tracks:(p.t||[]).filter(id=>S.byId.has(id)), pub:true, at:Date.now()});
+  savePlaylists(); toast('Saved to your playlists'); go('playlists');
+}
+
+/* ============ playback ============ */
+let yt=null, ytReady=false, tick=null;
+
+function loadYT(){
+  if(window.YT && window.YT.Player){ makePlayer(); return }
+  const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api';
+  s.onerror=()=>toast('Player failed to load. Check your connection.');
+  document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady = makePlayer;
+}
+function makePlayer(){
+  if(yt) return;
+  yt = new YT.Player('yt', {
+    height:'1', width:'1', videoId:'',
+    playerVars:{autoplay:0, controls:0, playsinline:1, rel:0, modestbranding:1, origin:location.origin},
+    events:{
+      onReady:()=>{ ytReady=true; yt.setVolume(85) },
+      onStateChange:e=>{
+        S.playing = e.data===YT.PlayerState.PLAYING;
+        paintPlay();
+        if(e.data===YT.PlayerState.ENDED) onEnded();
+      },
+      onError:()=>{ toast('This track cannot be embedded. Skipping.'); next() }
+    }
+  });
+}
+
+function playList(list, index){
+  if(!list || !list.length) return;
+  S.queue = list.slice(); S.qi = index||0;
+  startTrack();
+}
+function playId(id, ctx){
+  const t = S.byId.get(id); if(!t) return;
+  S.queue = [t]; S.qi = 0; startTrack();
+}
+function playFromRow(id, ctx){
+  const t = S.byId.get(id); if(!t) return;
+  if(ctx && ctx.startsWith('pl:')){
+    const p = plById(ctx.slice(3));
+    if(p){ const list=p.tracks.map(x=>S.byId.get(x)).filter(Boolean);
+      return playList(list, list.findIndex(x=>x.id===id)) }
+  }
+  if(ctx && ctx.startsWith('mood:')){ const list=byMood(ctx.slice(5));
+    return playList(list, list.findIndex(x=>x.id===id)) }
+  const t2 = S.byId.get(id);
+  S.queue = [t2]; S.qi = 0; startTrack();
+}
+function startTrack(){
+  const t = S.queue[S.qi]; if(!t) return;
+  if(!ytReady) loadYT();
+  S.recent = [t.id, ...S.recent.filter(x=>x!==t.id)].slice(0,50);
+  LS.set('recent', S.recent);
+  S.plays[t.id] = (S.plays[t.id]||0)+1; LS.set('plays', S.plays);
+  paintNow(t);
+  const go = () => { try{ yt.loadVideoById(t.id) }catch(e){} };
+  if(ytReady) go(); else { const iv=setInterval(()=>{ if(ytReady){ clearInterval(iv); go() } },250); setTimeout(()=>clearInterval(iv),8000) }
+  $('#playerBar').style.display='block';
+  clearInterval(tick); tick=setInterval(tickBar, 500);
+}
+function paintNow(t){
+  $('#pArt').src = art(t.id);
+  $('#pTitle').textContent = t.t;
+  $('#pArtist').textContent = t.a + ' · ' + t.lang;
+}
+function tickBar(){
+  if(!yt || !yt.getCurrentTime) return;
+  const t = S.queue[S.qi]; if(!t) return;
+  const cur = yt.getCurrentTime() || 0;
+  const dur = (yt.getDuration && yt.getDuration()) || t.dur || 1;
+  $('#pProgress').style.width = Math.min(100, cur/dur*100) + '%';
+  const sk = $('#pSeek'); if(document.activeElement!==sk) sk.value = Math.min(100, cur/dur*100);
+}
+function togglePlay(){
+  if(!S.queue.length){ playList(bySig().slice(0,20),0); return }
+  if(!ytReady) return;
+  if(S.playing) yt.pauseVideo(); else yt.playVideo();
+}
+function paintPlay(){
+  $('#pPlay').innerHTML = S.playing
+    ? '<svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+  $('#pPlay').setAttribute('aria-label', S.playing?'Pause':'Play');
+  if(S.view==='now') renderNow();
+}
+function next(){
+  if(!S.queue.length) return;
+  if(S.repeat==='one'){ startTrack(); return }
+  if(S.shuffle){ S.qi = Math.floor(Math.random()*S.queue.length); startTrack(); return }
+  if(S.qi < S.queue.length-1){ S.qi++; startTrack(); }
+  else if(S.repeat==='all'){ S.qi=0; startTrack() }
+  else { S.playing=false; paintPlay() }
+}
+function prev(){
+  if(!S.queue.length) return;
+  if(yt && yt.getCurrentTime && yt.getCurrentTime()>3){ yt.seekTo(0); return }
+  S.qi = Math.max(0, S.qi-1); startTrack();
+}
+function onEnded(){ next() }
+function toggleShuffle(){ S.shuffle=!S.shuffle; $('#pShuffle').style.color = S.shuffle?'var(--acc)':'var(--dim)'; toast(S.shuffle?'Shuffle on':'Shuffle off') }
+function cycleRepeat(){
+  S.repeat = S.repeat==='off'?'all':S.repeat==='all'?'one':'off';
+  $('#pRepeat').style.color = S.repeat==='off'?'var(--dim)':'var(--acc)';
+  toast('Repeat '+S.repeat);
+}
+function toggleLike(id){
+  const i = S.likes.indexOf(id);
+  if(i>-1) S.likes.splice(i,1); else S.likes.unshift(id);
+  LS.set('likes', S.likes); toast(i>-1?'Removed':'Saved');
+  if(S.view==='now') renderNow();
+}
+
+/* ============ playlists ============ */
+function playPlaylist(id){
+  const p = plById(id); if(!p) return;
+  playList(p.tracks.map(t=>S.byId.get(t)).filter(Boolean), 0);
+}
+function shufflePlay(id){
+  const p = plById(id); if(!p) return;
+  const list = p.tracks.map(t=>S.byId.get(t)).filter(Boolean).sort(()=>Math.random()-.5);
+  S.shuffle = true; $('#pShuffle').style.color='var(--acc)';
+  playList(list, 0);
+}
+function sharePlaylist(id){
+  const p = plById(id); if(!p) return;
+  const payload = {n:p.name, t:p.tracks, f:'ZARVIN'};
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.origin + location.pathname + '#/shared/' + code;
+  navigator.clipboard?.writeText(url).then(()=>toast('Share link copied'),()=>prompt('Copy this link', url));
+}
+function removeFromPlaylist(plId, trackId){
+  const p = plById(plId); if(!p) return;
+  p.tracks = p.tracks.filter(x=>x!==trackId); savePlaylists();
+  renderPlaylist(plId); toast('Removed');
+}
+
+function moveTrack(plId, trackId, dir){
+  const p = plById(plId); if(!p) return;
+  const i = p.tracks.indexOf(trackId);
+  const j = i + dir;
+  if(i < 0 || j < 0 || j >= p.tracks.length) return;
+  const arr = p.tracks.slice();
+  const [m] = arr.splice(i,1); arr.splice(j,0,m);
+  p.tracks = arr; savePlaylists(); renderPlaylist(plId);
+}
+
+function enableDrag(plId){
+  const box = $('#plRows'); if(!box) return;
+  let dragEl=null;
+  box.querySelectorAll('.row').forEach(r=>{
+    r.addEventListener('dragstart',()=>{ dragEl=r; r.style.opacity=.4 });
+    r.addEventListener('dragend',()=>{ r.style.opacity=1; dragEl=null });
+    r.addEventListener('dragover',e=>e.preventDefault());
+    r.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(!dragEl || dragEl===r) return;
+      const ids = [...box.querySelectorAll('.row')].map(x=>x.getAttribute('data-id'));
+      const from = ids.indexOf(dragEl.getAttribute('data-id'));
+      const to = ids.indexOf(r.getAttribute('data-id'));
+      const p = plById(plId); if(!p) return;
+      const arr = p.tracks.slice();
+      const [m] = arr.splice(from,1); arr.splice(to,0,m);
+      p.tracks = arr; savePlaylists(); renderPlaylist(plId);
+    });
+  });
+}
+
+/* ============ sheets ============ */
+function openSheet(html){ $('#sheetBody').innerHTML = html; $('#sheet').classList.add('open') }
+function closeSheet(){ $('#sheet').classList.remove('open') }
+
+function openCreate(){
+  openSheet(`<h3>New playlist</h3><p class="hint">Name it, pick a cover, add tracks later.</p>
+    <input class="field" id="plName" placeholder="Playlist name" maxlength="60">
+    <input class="field" id="plDesc" placeholder="Description (optional)" maxlength="120">
+    <div class="grads" id="gradPick">${GRADS.map((g,i)=>'<button class="grad '+(i===0?'on':'')+'" data-g="'+i+'" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')" onclick="pickGrad('+i+')"></button>').join('')}</div>
+    <div class="row2"><button class="btn btn-s" onclick="closeSheet()">Cancel</button>
+    <button class="btn btn-p" onclick="createPlaylist()">Create</button></div>`);
+  setTimeout(()=>$('#plName')?.focus(),80);
+}
+let pickedGrad=0;
+function pickGrad(i){ pickedGrad=i; document.querySelectorAll('#gradPick .grad').forEach((b,j)=>b.classList.toggle('on',j===i)) }
+function createPlaylist(){
+  const n = ($('#plName').value||'').trim();
+  if(!n){ toast('Give it a name'); return }
+  const p = {id:uid(), name:n, desc:($('#plDesc').value||'').trim(), g:pickedGrad,
+    tracks:[], pub:true, at:Date.now()};
+  S.playlists.unshift(p); savePlaylists(); closeSheet(); toast('Playlist created'); go('playlist/'+p.id);
+}
+function openEdit(id){
+  const p = plById(id); if(!p) return;
+  openSheet(`<h3>Edit playlist</h3><p class="hint">Rename, change the cover, or delete it.</p>
+    <input class="field" id="edName" value="${esc(p.name)}" maxlength="60">
+    <input class="field" id="edDesc" value="${esc(p.desc||'')}" maxlength="120">
+    <div class="grads" id="gradPick2">${GRADS.map((g,i)=>'<button class="grad '+(i===p.g?'on':'')+'" data-g="'+i+'" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')" onclick="pickGrad2('+i+')"></button>').join('')}</div>
+    <div class="row2"><button class="btn btn-s" onclick="closeSheet()">Cancel</button>
+    <button class="btn btn-p" onclick="saveEdit('${id}')">Save</button></div>
+    <div class="row2"><button class="mini danger" style="width:100%;justify-content:center" onclick="deletePlaylist('${id}')">Delete playlist</button></div>`);
+}
+function pickGrad2(i){ document.querySelectorAll('#gradPick2 .grad').forEach((b,j)=>b.classList.toggle('on',j===i)); window.__g2=i }
+function saveEdit(id){
+  const p = plById(id); if(!p) return;
+  p.name = ($('#edName').value||p.name).trim();
+  p.desc = ($('#edDesc').value||'').trim();
+  if(typeof window.__g2==='number') p.g=window.__g2;
+  savePlaylists(); closeSheet(); renderPlaylist(id); toast('Saved');
+}
+function deletePlaylist(id){
+  S.playlists = S.playlists.filter(p=>p.id!==id); savePlaylists(); closeSheet(); toast('Playlist deleted'); go('playlists');
+}
+function openAdd(plId){
+  const p = plById(plId); if(!p) return;
+  const list = bySig().slice(0,40);
+  openSheet(`<h3>Add tracks</h3><p class="hint">Tap to add. ${p.tracks.length} already in this playlist.</p>
+    <input class="field" id="addQ" placeholder="Filter by title or artist" oninput="filterAdd('${plId}')">
+    <div class="rows" id="addList" style="max-height:46vh;overflow:auto">${addRows(list, p)}</div>
+    <div class="row2"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="closeSheet();renderPlaylist('${plId}')">Done</button></div>`);
+}
+function addRows(list, p){
+  return list.map(t=>{
+    const has = p.tracks.includes(t.id);
+    return `<div class="row"><img src="${art(t.id)}" alt="" loading="lazy">
+      <div class="meta"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div></div>
+      <button class="mini ${has?'':'danger'}" onclick="addTrack('${p.id}','${t.id}',this)">${has?'✓':'+'}</button></div>`;
+  }).join('');
+}
+function filterAdd(plId){
+  const p = plById(plId); if(!p) return;
+  const q = ($('#addQ').value||'').toLowerCase();
+  const list = bySig().filter(t=>t.t.toLowerCase().includes(q)||t.a.toLowerCase().includes(q)).slice(0,40);
+  $('#addList').innerHTML = addRows(list, p);
+}
+function addTrack(plId, trackId, btn){
+  const p = plById(plId); if(!p) return;
+  if(p.tracks.includes(trackId)){ p.tracks = p.tracks.filter(x=>x!==trackId); btn.textContent='+'; btn.classList.add('danger') }
+  else { p.tracks.push(trackId); btn.textContent='✓'; btn.classList.remove('danger') }
+  savePlaylists(); toast('Playlist updated');
+}
+function openAddTo(trackId){
+  openSheet(`<h3>Add to playlist</h3><p class="hint">Pick a playlist for this track.</p>
+    <div class="rows">${S.playlists.map(p=>`<div class="row" onclick="quickAdd('${p.id}','${trackId}')">
+      <div class="meta"><div class="t">${esc(p.name)}</div><div class="a">${p.tracks.length} tracks</div></div>
+      <span class="mini">${p.tracks.includes(trackId)?'✓':'+'}</span></div>`).join('')}</div>
+    <div class="row2"><button class="btn btn-s" style="width:100%;justify-content:center" onclick="closeSheet();openCreate()">New playlist</button></div>`);
+}
+function quickAdd(plId, trackId){
+  const p = plById(plId); if(!p) return;
+  if(!p.tracks.includes(trackId)) p.tracks.push(trackId);
+  savePlaylists(); closeSheet(); toast('Added to '+p.name);
+}
+
+/* ---- drop your sound ---- */
+function openDrop(){
+  openSheet(`<h3>Drop your sound</h3><p class="hint">Paste a link. YouTube links play through the official embed. Spotify, Apple Music and SoundCloud links are saved as references only, because their audio cannot be played outside their own player.</p>
+    <input class="field" id="dropUrl" placeholder="https://..." autocomplete="off">
+    <div class="row2"><button class="btn btn-s" onclick="closeSheet()">Cancel</button>
+    <button class="btn btn-p" onclick="handleDrop()">Add</button></div>
+    <p class="disclaimer">Nothing is downloaded or ripped. Unsupported links are rejected with an explanation.</p>`);
+  setTimeout(()=>$('#dropUrl')?.focus(),80);
+}
+function parseLink(u){
+  u = (u||'').trim();
+  let m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(m) return {type:'youtube', id:m[1]};
+  if(/open\.spotify\.com\/(track|album|playlist)\//.test(u)) return {type:'spotify'};
+  if(/music\.apple\.com\//.test(u)) return {type:'apple'};
+  if(/soundcloud\.com\//.test(u)) return {type:'soundcloud'};
+  return null;
+}
+async function handleDrop(){
+  const u = $('#dropUrl').value;
+  const p = parseLink(u);
+  if(!p){ toast('Unsupported link'); return }
+  if(p.type!=='youtube'){
+    openSheet(`<h3>Reference saved, not playable</h3>
+      <p class="hint">This is a ${p.type} link. ZARVIN cannot play or download audio from ${p.type} outside its own player, and copying it would breach their terms. Save it as a reference and open it in the original app.</p>
+      <div class="row2"><button class="btn btn-s" onclick="closeSheet()">Close</button>
+      <a class="btn btn-p" href="${esc(u)}" target="_blank" rel="noopener">Open original</a></div>`);
+    return;
+  }
+  let title = 'Untitled track', artist = 'Unknown artist';
+  try{
+    const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v='+p.id));
+    if(r.ok){ const d = await r.json(); if(d.title){ title=d.title; artist=d.author_name||artist } }
+  }catch(e){}
+  const t = {id:p.id, t:title, a:artist, cat:'Added', cats:['Added'], lang:'Unknown',
+    moods:[], dur:0, views:0, age:0, sig:0, src:'youtube', lic:'embed', added:true};
+  S.byId.set(p.id, t);
+  if(!S.tracks.find(x=>x.id===p.id)) S.tracks.unshift(t);
+  closeSheet(); toast('Added: '+title.slice(0,40));
+  go('search'); S.q = title; onSearch(title);
+}
+
+/* ---- personality ---- */
+const QUIZ = [
+  ['It is 1 AM. What is playing?', ['Something soft and sad','A bass-heavy banger','Old Bollywood','Lo-fi and rain sounds']],
+  ['Your playlist title would be...', ['No Contact Era','Main Character Energy','Dil Se','2 AM Thoughts']],
+  ['Pick a language', ['Hindi','Punjabi','Nepali','Any, if it slaps']],
+  ['A song goes viral. You...', ['Were already listening','Found it through a Reel','Ignore it on purpose','Add it to a playlist immediately']]
+];
+const ARCH = [
+  {n:'The 2 AM Romantic', d:'You feel everything at night and put it in a playlist.', g:1},
+  {n:'Main Character', d:'You walk in and the song changes.', g:0},
+  {n:'The Curator', d:'You find it before the algorithm does.', g:4},
+  {n:'Desi Roots', d:'Punjabi, Haryanvi, Bhojpuri, no apologies.', g:2}
+];
+let quizStep=0, quizScore=[0,0,0,0];
+function openPersonality(){ quizStep=0; quizScore=[0,0,0,0]; drawQuiz() }
+function drawQuiz(){
+  if(quizStep>=QUIZ.length){ return drawResult() }
+  const [q, opts] = QUIZ[quizStep];
+  openSheet(`<h3>Music personality</h3><p class="hint">${quizStep+1} of ${QUIZ.length}. ${esc(q)}</p>
+    <div class="rows">${opts.map((o,i)=>`<div class="row" onclick="answer(${i})"><div class="meta"><div class="t">${esc(o)}</div></div></div>`).join('')}</div>`);
+}
+function answer(i){
+  quizScore[i]++; quizStep++; drawQuiz();
+}
+function drawResult(){
+  let best=0; quizScore.forEach((v,i)=>{ if(v>quizScore[best]) best=i });
+  const a = ARCH[best], g = GRADS[a.g];
+  openSheet(`<div style="text-align:center">
+    <div style="height:150px;border-radius:16px;background:linear-gradient(135deg,${g[0]},${g[1]});display:grid;place-items:center;margin-bottom:14px">
+      <div><div class="serif" style="font-size:24px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)">${esc(a.n)}</div>
+      <div style="font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.85);margin-top:6px">ZARVIN.MUSIC</div></div></div>
+    <p class="hint">${esc(a.d)}</p>
+    <div class="row2"><button class="btn btn-s" onclick="closeSheet()">Close</button>
+    <button class="btn btn-p" onclick="copyCard('${esc(a.n).replace(/'/g,"\\'")}','${esc(a.d).replace(/'/g,"\\'")}')">Copy card</button></div></div>`);
+}
+function copyCard(n,d){
+  const txt = n + ' · ' + d + ' — find yours on ZARVIN.MUSIC';
+  navigator.clipboard?.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy failed'));
+}
+
+/* ---- aesthetic generator ---- */
+const NAME_A = ['Neon','Velvet','Midnight','Saffron','Chrome','Monsoon','Static','Golden','Paper','Electric'];
+const NAME_B = ['Hours','Feelings','Nights','Roads','Mornings','Signals','Era','Mood','Weather','Season'];
+function openAesthetic(){
+  const n = NAME_A[Math.floor(Math.random()*NAME_A.length)] + ' ' + NAME_B[Math.floor(Math.random()*NAME_B.length)];
+  const g = Math.floor(Math.random()*GRADS.length), gr = GRADS[g];
+  const descs = ['For the drive home with nobody in the passenger seat.','Songs you would send at 2 AM if you were brave.',
+    'Loud enough to make the walk feel cinematic.','Soft, warm, slightly unhinged.','Main character, but the quiet kind.'];
+  const d = descs[Math.floor(Math.random()*descs.length)];
+  openSheet(`<h3>Playlist aesthetic</h3>
+    <div style="height:140px;border-radius:14px;background:linear-gradient(135deg,${gr[0]},${gr[1]});display:grid;place-items:center;margin-bottom:12px">
+      <div class="serif" style="font-size:20px;color:#fff;text-align:center;padding:0 16px;text-shadow:0 2px 12px rgba(0,0,0,.45)">${esc(n)}</div></div>
+    <p class="hint">${esc(d)}</p>
+    <div class="row2"><button class="btn btn-s" onclick="openAesthetic()">Regenerate</button>
+    <button class="btn btn-p" onclick="useAesthetic('${esc(n).replace(/'/g,"\\'")}','${esc(d).replace(/'/g,"\\'")}',${g})">Use it</button></div>`);
+}
+function useAesthetic(n,d,g){
+  const p = {id:uid(), name:n, desc:d, g:g, tracks:[], pub:true, at:Date.now()};
+  S.playlists.unshift(p); savePlaylists(); closeSheet(); toast('Created'); go('playlist/'+p.id);
+}
+
+/* ============ go ============ */
+window.addEventListener('hashchange', route);
+boot();
+loadYT();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
